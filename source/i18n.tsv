@@ -1,0 +1,579 @@
+读取本地草稿…	Loading local drafts…
+GPT 导入	GPT Import
+锁定标题、摘要与正文（PR）	Lock title, summary & body (PR)
+一键复制正文	Copy article
+备份 JSON	Backup JSON
+兼容复制	Compatibility copy
+纯文本	Plain text
+导出正文 HTML	Export article HTML
+复制 HTML 源码	Copy HTML source
+草稿	Drafts
+大纲	Outline
+模板	Templates
+版本	Versions
+图片	Images
+检查	Review
+草稿库	Draft library
+当前草稿	Current draft
+重命名	Rename
+另存副本	Duplicate
+删除草稿	Delete draft
+本地自动保存；建议定期导出草稿库备份。	Saved locally. Export regular backups of your draft library.
+文章大纲	Article outline
+点击段落定位正文。	Select a paragraph to locate it in the preview.
+模板库	Template library
+自定义模板	Custom templates
+当前全局排版另存为	Save current global styles as
+保存模板	Save template
+我的模板	My templates
+保留现有段落独立样式	Keep paragraph overrides
+应用模板	Apply template
+更新	Update
+删除	Delete
+导入模板	Import templates
+备份模板	Backup templates
+内置模板 · 4 套	Built-in templates · 4
+版本历史	Version history
+创建版本	Create version
+恢复版本	Restore version
+每篇最多 20 个版本；恢复前自动建立备份。原文锁定时不可恢复为不同原文。	Up to 20 versions per draft. A backup is made before restoring. Locked source text cannot be changed by restoration.
+文章信息 · 标题 / 摘要	Article details · Title / Summary
+标题	Title
+复制标题	Copy title
+摘要	Summary
+复制摘要	Copy summary
+文章编辑	Article editor
+预览	Preview
+原文 + 预览	Source + preview
+预览宽度	Preview width
+正文原文	Article source
+整篇原文改动会重置段落类型、局部加粗和区块级高级样式（全局样式保留），避免错位。	Editing the full source resets paragraph types, inline bold and block overrides to prevent misalignment. Global styles are retained.
+点击预览中任意段落，在右侧编辑其文字和样式。	Select any paragraph in the preview to edit its text and style on the right.
+本地近似预览，正式效果以微信手机预览为准。	Local approximation. Check the actual WeChat mobile preview.
+区块	Block
+全局	Global
+文字	Text
+当前区块	Selected block
+选择段落	Select a paragraph
+段落类型	Paragraph type
+正文	Body
+章节标题	Section heading
+整段加粗	Bold paragraph
+引言	Quote
+全局样式	Global styles
+启用高级排版	Enable advanced styles
+恢复模板样式	Reset to template
+修改任一参数即可启用高级排版。	Changing a setting enables advanced styles.
+段落文字	Paragraph text
+段落文字（选中片段可加粗）	Paragraph text (select text to bold)
+应用文字	Apply text
+选中文字加粗	Bold selected text
+清除局部加粗	Clear inline bold
+单段编辑不能插入换行；新增段落请使用原文编辑。锁定时仍可选中文字并加粗。	Use the source editor to add paragraphs. While locked, you can still select and bold text.
+发布前检查	Pre-publication QA
+本地检查，不代表审批或已发布。普通复制仍可用于测试。	Local checks only, not approval or publication. Regular copy is available for testing.
+内容类型	Content type
+常规文章	Standard article
+企业 PR	Corporate PR
+第三方审批 PR · 原文锁定	Third-party approved PR · Source lock
+重置检查	Reset checks
+导出 QA 报告	Export QA report
+复制交付信息	Copy handoff details
+复制已核对正文	Copy reviewed article
+图片工作台	Visual Asset Manager
+按当前草稿管理素材，使用独立本地数据库自动保存；不自动插入正文或发布。草稿、模板与素材仍分别备份。	Manage assets per draft in a local database. No automatic insertion or publishing. Back up drafts, templates and assets separately.
+素材库与排序	Asset library & order
+导入 PNG / JPEG / WebP（可多选）	Import PNG / JPEG / WebP (multiple files)
+每张 ≤12 MB；整个素材库最多 30 张 / 40 MB；限制 1600 万像素。源文件不会被修改。	Up to 12 MB and 16 MP per image; 30 images / 40 MB in total. Original files remain unchanged.
+正在读取本地素材…	Loading local assets…
+恢复未关联素材	Recover unlinked assets
+上移	Move up
+下移	Move down
+移除	Remove
+下载原图	Download original
+纳入长图拼接	Include in long image
+来源、授权与插图规划	Source, rights & placement
+来源 URL / 原始文件出处	Source URL / original file origin
+使用权限（人工记录）	Usage rights (manual record)
+待确认	To confirm
+仅内部参考	Internal reference only
+用户已核对授权	Rights checked by user
+素材说明 / 匹配文案	Asset notes / matching copy
+计划插图位置	Planned placement
+记录当前选中段落之后	Place after selected paragraph
+仅记录位置，正文原文、Source Lock 及段落样式不变；改稿、迁移后重新核对位置。素材变化会重置当前本地发布 QA。	Records placement only. Source text, lock and styles stay unchanged. Recheck after edits or migration. Asset changes reset local QA.
+素材备份与交付	Asset backup & handoff
+导出来源清单 JSON	Export source manifest JSON
+备份素材库 JSON（含原图）	Backup assets JSON (with originals)
+确认备份已保存	Confirm backup saved
+导入素材备份	Import asset backup
+尺寸、裁切与长图	Resize, crop & stitch
+输出宽度 px（制作建议，不是微信强制规格）	Output width px (recommended, not a WeChat requirement)
+导出当前图等比 PNG	Export resized PNG
+裁切预览	Crop preview
+裁切比例	Crop ratio
+水平取景	Horizontal position
+垂直取景	Vertical position
+居中	Center
+导出当前裁切 PNG	Export cropped PNG
+生成 0px 间距长图	Stitch with 0px gap
+下载拼接 PNG	Download stitched PNG
+请选择素材并生成预览。	Select assets and generate a preview.
+分段最大高度（px）	Max segment height (px)
+按图片边界分段	Split at image boundaries
+分段后逐张下载，不自动切断单张图片。	Download segments individually. No source image is split.
+按列表顺序拼接，保留比例，透明区填白；最大高度 16000px、1600 万像素。360px 宽预览。逐接缝对比真实边缘像素，不能代替微信手机预览。	Stitch in list order, preserve aspect ratios and fill transparency with white. Limit: 16,000px height and 16 MP. Preview at 360px. Pixel seam checks do not replace WeChat mobile preview.
+等待导入本地图片。	Waiting for local images.
+等待操作。	Ready.
+GPT 文案导入	GPT article import
+本地识别标题、摘要、正文及 Markdown 样式；不会连接 GPT 或自动发布。	Recognizes title, summary, body and Markdown locally. No GPT connection or automatic publishing.
+关闭	Close
+原始剪贴板内容	Original clipboard text
+复制 GPT 文本框后，在此粘贴。	Copy the GPT writing block and paste here.
+识别 Markdown 标题、加粗、引用和分隔线	Recognize Markdown headings, bold, quotes and dividers
+重新识别	Parse again
+仅处理文字和可识别的结构；不导入图片、链接目标、表格样式。PR 请关闭格式识别并核对原文，不自动锁定或批准。	Text and supported structure only; images, link destinations and table styles are not imported. For approved PR, disable format recognition and verify the source. No automatic lock or approval.
+识别标题（可修改）	Detected title (editable)
+识别摘要（可修改）	Detected summary (editable)
+正文（可修改；直接修改会清除自动局部样式）	Body (editing clears detected paragraph and inline styles)
+确认并创建新草稿	Confirm & create draft
+新建草稿	New draft
+导入 JSON 草稿或备份（Ctrl+O）	Import JSON draft or backup (Ctrl+O)
+保存当前草稿（Ctrl+S）	Save current draft (Ctrl+S)
+备份整个草稿库	Backup entire draft library
+从 GPT 复制文案后，读取剪贴板并识别标题、摘要、正文与排版	Read GPT clipboard and recognize title, summary, body and formatting
+GPT 一键导入	Import from GPT
+撤销（Ctrl+Z，非文字输入时）	Undo (Ctrl+Z outside text fields)
+重做（Ctrl+Shift+Z，非文字输入时）	Redo (Ctrl+Shift+Z outside text fields)
+保护标题、摘要和正文；不影响排版	Protect title, summary and body; styles remain editable
+复制正文富文本（不含标题和摘要）	Copy rich-text body (without title or summary)
+更多复制与导出	More copy & export options
+工作区导航	Workspace navigation
+折叠 / 展开左侧面板	Toggle left panel
+折叠 / 展开右侧面板	Toggle right panel
+例如 简约资讯	e.g. Editorial
+只保存全局排版，不保存文章内容	Save global styles only, not article content
+重命名模板	Rename template
+用当前全局排版更新模板	Update template with current global styles
+删除模板，不影响已有草稿	Delete template without changing existing drafts
+导入模板 JSON（创建副本）	Import template JSON as copies
+导出全部自定义模板	Export all custom templates
+版本记录	Version history
+独立于正文复制	Copied separately from the body
+仅显示文章预览	Show article preview only
+原文与预览同时显示（窄窗口自动折叠侧栏）	Show source and preview together (collapse panels on narrow screens)
+属性面板	Inspector
+恢复当前段落默认样式	Reset selected paragraph style
+添加段后分隔线	Add divider after paragraph
+移除段后分隔线	Remove divider after paragraph
+复制选中段落富文本	Copy selected paragraph as rich text
+拖动调整左侧栏宽度；方向键微调，双击恢复	Drag to resize left panel; arrow keys to adjust, double-click to reset
+拖动调整右侧栏宽度；方向键微调，双击恢复	Drag to resize right panel; arrow keys to adjust, double-click to reset
+将已删除或迁移的草稿素材移到当前草稿	Move assets from deleted or migrated drafts to this draft
+素材列表	Asset list
+仅记录，不自动打开或下载	Record only; no automatic opening or downloading
+中英文上图文案、授权说明	Chinese / English visual copy and rights notes
+例如：完整引言后	e.g. After the complete quote
+向左或向右移动取景框	Move crop frame left or right
+向上或向下移动取景框	Move crop frame up or down
+恢复居中裁切	Reset crop to center
+关闭导入窗口	Close import dialog
+字体	Font
+无衬线	Sans serif
+黑体	Hei / Chinese sans serif
+宋体	Song / Chinese serif
+系统	System
+正文 px	Body px
+标题 px	Heading px
+引言 px	Quote px
+行距	Line height
+字距 px	Letter spacing px
+段前 px	Before px
+段后 px	After px
+色块内边距	Block padding
+对齐	Alignment
+左对齐	Left
+右对齐	Right
+两端对齐	Justify
+正文色	Body color
+强调色	Accent color
+整篇背景	Article background
+引言背景	Quote background
+色块背景	Block background
+背景方式	Background method
+Table（待实测）	Table (verify in WeChat)
+引言形式	Quote style
+左边线	Left rule
+整块背景	Full block background
+段落对齐	Paragraph alignment
+文字色	Text color
+字号 px	Font size px
+内边距 px	Padding px
+启用背景色块	Enable background block
+输入 6 位 HEX 色号，例如 #7DA4DE	Enter a six-digit HEX color, e.g. #7DA4DE
+请输入有效的 6 位 HEX 色号。	Enter a valid six-digit HEX color.
+已启用高级样式覆盖 · 可恢复模板	Advanced overrides active · Reset available
+模板原样输出；修改参数即启用高级排版（待微信实测）。	Using template defaults. Editing settings enables advanced styles (verify in WeChat).
+暂无段落	No paragraphs
+清除高级排版覆盖？可使用撤销恢复。	Clear advanced style overrides? You can undo this.
+已识别文章结构，请核对原文和格式。	Structure recognized. Check the original text and formatting.
+尝试读取剪贴板；如未获授权，请在下方 Ctrl+V。	Reading clipboard. If access is denied, paste below with Ctrl+V.
+已读取剪贴板。请核对识别结果。	Clipboard read. Review the detected content.
+浏览器未授权自动读取，请在下方 Ctrl+V / Cmd+V。	Clipboard access denied. Paste below with Ctrl+V / Cmd+V.
+正文已手动修改，原自动段落样式将取消；请核对。	Body edited manually. Detected paragraph styles will be cleared; review before importing.
+GPT 文案已导入为独立草稿。请核对标题、摘要及正文；未批准、未发布。	Imported as a separate draft. Verify title, summary and body. Not approved or published.
+文案超过 300,000 字符或格式无效	Invalid text or over 300,000 characters
+根据摘要位置推测标题，请核对。	Title inferred from summary position; please verify.
+摘要包含多行，请核对与正文的边界。	Summary has multiple lines; check where the body starts.
+未识别明确标题：正文保留，请手动补充标题。	No explicit title detected. Body retained; add title manually.
+未识别摘要：留空，不自动生成。	No summary detected. Left blank; nothing generated.
+链接、代码块或图片 Markdown 不自动转换，请手动核对。	Links, code blocks and Markdown images are not converted automatically; check manually.
+可能包含 GPT 说明或附言；没有自动删除，请确认正文范围。	May contain GPT commentary. Nothing removed automatically; confirm the article boundaries.
+标题或摘要超过参考长度（64 / 120），未自动截断。	Title or summary exceeds reference length (64 / 120); not truncated.
+当前段落有尚未应用的文字。放弃这部分修改并继续？取消后可点击「应用文字」。	This paragraph has unapplied edits. Discard and continue? Cancel to apply the text first.
+本地存储不可用	Local storage unavailable
+等待自动保存…	Waiting for autosave…
+当前草稿已保存	Current draft saved
+草稿库已达 100 篇，请备份后清理	Draft limit of 100 reached. Back up and clean up the library.
+当前草稿尚未写入本地存储。继续会保留在当前页面内存中，但关闭页面可能丢失。是否继续？建议先备份。	This draft is not saved locally. Continue in memory? Closing the page may lose it. Back up first.
+草稿名称	Draft name
+新草稿	New draft
+名称需为 1–150 字符	Name must contain 1–150 characters
+版本名称（最多保留最近 20 个）	Version name (latest 20 retained)
+恢复该版本？当前内容将先创建一个恢复前备份。	Restore this version? The current content will be backed up first.
+文件过大	File too large
+备份无草稿	No drafts in backup
+导入后超过 100 篇上限	Import would exceed the 100-draft limit
+其他窗口或浏览器清理已修改草稿库	Another window or browser cleanup changed the draft library
+模板存储不可用或损坏，原数据不会被覆盖。	Template storage unavailable or corrupt. Existing data will not be overwritten.
+本地模板库不可写	Local template library is not writable
+选择自定义模板	Select custom template
+暂无自定义模板	No custom templates
+保存当前全局设置；段落专属样式不进入模板。	Save global settings only, not paragraph overrides.
+已保存自定义模板。	Custom template saved.
+已应用模板；文字、锁定及原文结构保持不变。	Template applied; text, lock and source structure unchanged.
+新模板名称	New template name
+已重命名。	Renamed.
+用当前全局排版更新此模板？不会修改已使用该模板的草稿。	Update this template with current global styles? Existing drafts will not change.
+模板已更新；已有草稿不受影响。	Template updated. Existing drafts unchanged.
+删除此自定义模板？已应用的草稿不受影响。	Delete this custom template? Existing drafts will not change.
+模板已删除。	Template deleted.
+模板备份超过 500 KB	Template backup exceeds 500 KB
+已核对最终正文、标题与原始来源	Final body and title checked against the original source
+已取得本篇所需的内部及外部批准	Required internal and external approvals obtained
+已确认图片、Logo、肖像及其他素材使用权限（或无素材）	Image, logo, portrait and other asset rights checked (or no assets)
+已核对外链、二维码及平台使用要求（或无链接）	External links, QR codes and platform requirements checked (or no links)
+已在微信手机端预览本版本	This version previewed in WeChat on mobile
+缺少标题	Missing title
+缺少正文	Missing body
+标题超过本工具参考上限 64 字符	Title exceeds the reference limit of 64 characters
+摘要超过本工具参考上限 120 字符	Summary exceeds the reference limit of 120 characters
+摘要为空：可按实际发布要求填写	Summary is empty; fill in if required
+内容类型未确认	Content type not confirmed
+原文锁定快照不一致	Source lock snapshot does not match
+需第三方审批的 PR 尚未锁定标题与正文	Third-party PR title and body are not locked
+富文本序列化与原文不一致	Rich-text output differs from source
+存在未应用的段落文字修改	Unapplied paragraph edits remain
+检测到链接或二维码相关文字：需人工检查，不代表通过平台审核	Link or QR code detected. Manual review required; this is not platform approval.
+Source Lock 仅验证本地快照，不证明原文已获批准；摘要也已锁定	Source Lock checks a local snapshot only, not approval. Summary is also locked.
+Source Lock 仅验证本地快照，不证明原文已获批准；旧版快照未锁定摘要	Source Lock checks a local snapshot only, not approval. The older snapshot excludes the summary.
+本轮本地 QA 已完成	Local QA complete
+待核对	Review pending
+当前版本仍有未完成 QA 项目。	This version has outstanding QA items.
+原文锁定：历史操作不能解除锁定或修改文字。请先主动解锁。	Source locked: history cannot unlock or change text. Unlock explicitly first.
+已锁定 · 原文一致	Locked · Source matches
+原文不一致 · 阻止导出	Source mismatch · Export blocked
+未锁定	Unlocked
+解除原文锁定	Unlock source
+切换模板将重置高级排版覆盖（可撤销），继续？	Switching templates resets advanced overrides (undoable). Continue?
+单段文字不能为空或包含换行，请使用原文编辑。	A paragraph cannot be empty or contain a line break. Use the source editor.
+请先应用文字修改，再选择片段加粗。	Apply text changes before selecting text to bold.
+请先在段落文字框选中文字。	Select text in the paragraph editor first.
+已应用局部加粗，原文未改变。	Inline bold applied; source unchanged.
+解除原文锁定？解除后可以修改已批准文字。	Unlock source? Approved text can then be edited.
+剪贴板写入成功（HTML + 纯文本）。请在微信粘贴检查。	Copied HTML and plain text. Paste into WeChat to verify.
+纯文本写入成功。	Plain text copied.
+兼容复制命令成功。请粘贴检查。	Compatibility copy completed. Paste to verify.
+复制失败；请手动选择预览正文复制，或导出 HTML。	Copy failed. Select the preview body manually or export HTML.
+读取图片失败	Failed to read image
+图片解码失败	Failed to decode image
+仅接受 PNG/JPEG/WebP 图片数据	Only PNG/JPEG/WebP image data accepted
+无效图片数据	Invalid image data
+未写入本地数据库 · 请导出素材备份	Not saved to database · Export asset backup
+正在保存图片…	Saving images…
+素材已保存到本地 · 建议定期备份	Assets saved locally · Back up regularly
+请重新生成分段。	Generate segments again.
+已切换至当前草稿的独立素材库。	Switched to the current draft's asset library.
+素材或配置已变化，请重新分段。	Assets or settings changed. Regenerate segments.
+素材或配置已变化，请重新生成拼接预览。	Assets or settings changed. Regenerate stitched preview.
+尚无素材	No assets yet
+仅支持每张 ≤12 MB 的 PNG、JPEG、WebP	Only PNG, JPEG, WebP up to 12 MB each
+已更新素材信息；本轮 QA 已重置。	Asset details updated; QA reset.
+请先在文章中选择一个非空段落	Select a nonempty article paragraph first
+已记录插图位置（仅规划，不改变正文；改稿后需人工复核）。	Placement recorded for planning only. Text unchanged; recheck after edits.
+从当前草稿的本地素材库移除这张图？原文件不会删除。	Remove this image from the current draft's local library? The original file stays intact.
+画布不可用	Canvas unavailable
+PNG 导出失败	PNG export failed
+已生成等比缩放 PNG；透明区填白。	Resized PNG generated; transparent areas filled white.
+已生成等比缩放 PNG；透明区填白。 注意：源图被放大。	Resized PNG generated; transparency filled white. Note: source image enlarged.
+已生成独立裁切 PNG；原图未修改。	Separate cropped PNG generated; original unchanged.
+分段高度已改变，请重新生成。	Segment height changed. Generate again.
+分段 PNG 已准备，逐段点击下载；视觉接缝仍需核对。	Segment PNGs ready. Download individually and check visual seams.
+素材已变化，请重新生成	Assets changed; generate again
+边缘像素完全一致	Edge pixels match exactly
+已生成拼接 PNG 预览。	Stitched PNG preview generated.
+已请求下载素材备份，请确认文件已保存。草稿库需另行备份。	Asset backup download requested. Verify the file was saved. Back up drafts separately.
+请先导出当前版本的素材备份。	Export the current asset backup first.
+确认已将最新素材备份 JSON 保存到电脑？	Confirm the latest asset backup JSON has been saved to your computer?
+备份文件过大	Backup file too large
+无效素材备份	Invalid asset backup
+图片数据大小不一致	Image data size mismatch
+备份图片尺寸不一致	Backup image dimensions mismatch
+素材恢复完成；已导入当前草稿；旧草稿编号可能不同，插图位置须重新确认。	Assets restored to current draft. Old draft IDs may differ; recheck placement.
+已恢复未关联素材；请重新设置插图位置。	Unlinked assets recovered. Set placement again.
+无效素材存储版本	Invalid asset store version
+本地素材库已读取 · 自动保存已启用	Local assets loaded · Autosave enabled
+图片尺寸超出安全限制	Image dimensions exceed safety limits
+输出宽度须为 320–2160px 的整数	Output width must be an integer from 320 to 2160px
+请选择 1–30 张图片	Select 1–30 images
+拼接结果超出安全画布限制，请减少图片或降低宽度	Stitched canvas exceeds limits. Reduce image count or width.
+无效比例	Invalid aspect ratio
+不支持的图片记录	Unsupported image record
+图片文件大小超限	Image file size exceeds limit
+无效授权状态	Invalid rights status
+素材信息过长或无效	Asset metadata too long or invalid
+素材库上限 30 张 / 40 MB 原文件	Asset library limit: 30 images / 40 MB originals
+边缘尺寸不一致	Edge dimensions differ
+无效高级样式	Invalid advanced styles
+无效区块样式位置	Invalid block style position
+无效 v0.1 草稿	Invalid v0.1 draft
+v0.1 原文或区块结构异常	Invalid v0.1 source or block structure
+v0.1 含 CR 换行，拒绝静默转换	v0.1 contains CR line breaks; automatic conversion refused
+v0.1 原文锁定快照不一致，拒绝迁移	v0.1 source lock mismatch; migration refused
+IndexedDB 不可用	IndexedDB unavailable
+无法打开素材存储	Cannot open asset store
+素材存储被其他窗口阻塞	Asset store blocked by another window
+其他窗口已修改素材库；停止覆盖，请备份后重开	Another window changed assets. Overwrite stopped; back up and reopen.
+素材保存失败	Asset save failed
+无效草稿数据	Invalid draft data
+文件含不兼容的换行；为保护原文，拒绝自动转换	Incompatible line endings; automatic conversion refused to protect source
+未知模板	Unknown template
+无效段落样式	Invalid paragraph styles
+无效段落类型	Invalid paragraph type
+无效加粗范围	Invalid bold range
+锁定快照与原文不一致	Lock snapshot differs from source
+锁定摘要不一致	Locked summary mismatch
+无效时间	Invalid time
+无效标识	Invalid identifier
+无效版本	Invalid version
+版本名称	Version name
+无效版本记录	Invalid version record
+重复版本	Duplicate version
+不支持的草稿库	Unsupported draft library
+草稿 ID 重复	Duplicate draft ID
+当前草稿不存在	Current draft not found
+版本不存在	Version not found
+原文锁定：不能恢复会修改或解除锁定的版本	Source locked: cannot restore a version that changes or unlocks source
+备份太大（上限 4,500,000 字符）	Backup too large (4,500,000 character limit)
+JSON 无法解析	Cannot parse JSON
+v0.1 草稿数过多	Too many v0.1 drafts
+不支持的备份格式	Unsupported backup format
+检测到其他窗口修改草稿库。请先导出备份，再重新打开。	Another window changed the draft library. Export a backup, then reopen.
+取景位置无效	Invalid crop position
+输出宽度或分段高度无效	Invalid output width or segment height
+请选择素材	Select assets
+无效素材库	Invalid asset library
+无效素材分组	Invalid asset group
+无效图片内容	Invalid image content
+无效素材 ID	Invalid asset ID
+模板名称、标识或基础模板无效	Invalid template name, ID or base template
+不支持的模板库或超过 50 套	Unsupported template library or over 50 templates
+模板标识重复	Duplicate template ID
+导入后超过 50 套模板	Import would exceed 50 templates
+其他窗口已修改模板库，请备份后重新打开	Another window changed the template library. Back up and reopen.
+Creative Showcase · 实验	Creative Showcase · Experimental
+展开左侧面板	Expand left panel
+折叠左侧面板	Collapse left panel
+展开右侧面板	Expand right panel
+折叠右侧面板	Collapse right panel
+# 标题\n\n文章摘要：……\n\n正文……	# Title\n\nArticle Summary: …\n\nBody…
+折叠裁切工具	Crop tools (optional)
+素材与排版	Assets & layout
+待人工选择	Choose manually
+已完成	Complete
+未完成	Incomplete
+未关联	Unlinked
+未命名	Untitled
+横图	Landscape
+竖图	Portrait
+警告：有源图放大。	Warning: source image enlarged.
+像素色差不等于拼接错误；视觉衔接与微信真机仍需人工检查。	Pixel differences do not necessarily indicate a bad seam. Check visual continuity and WeChat on a phone.
+v0.1 迁移：保留正文、标题、摘要、锁定与区块样式；多行色块按行拆分，空段视觉间距可能变化，请核对。	v0.1 migration retains body, title, summary, lock and block styles. Multiline blocks split into lines; verify spacing.
+图片工作台	Image workspace
+语言	Language
+工作区备份与恢复	Workspace backup and restore
+选择工作区备份	Choose workspace backup
+打开恢复副本	Open restored workspace
+恢复为独立副本	Restore as a separate workspace
+导出统一备份	Export full backup
+返回主工作区	Return to main workspace
+搜索草稿标题或正文	Search drafts by title or body
+图文预览	Preview with images
+导出当前 Post 交付包	Export current post package
+最近使用	Recently used
+推荐浅蓝背景；深色需检查文字对比度。	Light blue recommended; check contrast on dark backgrounds.
+拖拽区块排序 · 右键应用格式	Drag to reorder · Right-click for styles
+快捷格式	Quick formats
+插入图片	Insert image
+插入当前草稿图片	Insert image from this draft
+请先导入图片素材。	Import image assets first.
+当前文字与背景对比度低于 4.5:1。	Current text/background contrast is below 4.5:1.
+区块位置已更新 · 可撤销	Block position updated · Undo available
+已应用区块格式 · 原文及局部加粗保留	Block format applied · Text and inline emphasis preserved
+已复制样式，不包含文字。	Style copied, no text included.
+已保存区块预设。	Block preset saved.
+原文已锁定：不能移动文字区块。	Source locked: text blocks cannot be reordered.
+最近颜色未保存。	Recent color not saved.
+文字编辑模式	Text editing mode
+当前段落	Selected paragraph
+全文原文	Full article text
+预览 + 编辑	Preview + edit
+预览与文字编辑同时显示（窄窗口自动折叠侧栏）	Show preview and text editor together (collapse sidebars on narrow screens)
+点击预览中任意段落，在右侧统一编辑文字和样式。	Select a paragraph in the preview to edit its text and style on the right.
+点击左侧预览选择段落。选中文字后按 B 或 Ctrl+B 切换局部加粗；改动文字后点击应用。需要增删段落时切换全文原文。	Select a paragraph in the left preview. Select text and click B or press Ctrl+B to toggle bold; click Apply text to commit changes. Use Full article text to add or remove paragraphs.
+选中文字切换加粗（Ctrl+B）	Toggle bold for selected text (Ctrl+B)
+已切换局部加粗，原文未改变。	Inline bold toggled; source text unchanged.
+更多颜色	More colors
+任意颜色	Custom color
+HEX 色号	HEX color
+应用颜色	Apply color
+格式刷	Format painter
+格式刷：选中源段落，再点击目标段落	Format painter: select source, then click target paragraph
+已切换局部加粗。	Inline bold toggled.
+尺寸调整	Resize
+长图拼接	Long image stitching
+分段导出	Segment export
+正在处理素材…	Processing assets…
+浏览位置	Position
+恢复前备份	Before restore
+选区格式	Selection formatting
+选区格式 · 仅作用于选中文字	Selection formatting · selected text only
+局部字号	Inline font size
+字号	Font size
+斜体	Italic
+下划线	Underline
+删除线	Strikethrough
+文字颜色	Text color
+文字背景色	Text highlight
+恢复文字颜色	Reset text color
+恢复文字背景色	Reset highlight
+清除选区格式	Clear selection formatting
+新增格式须在微信实际预览中核对。清除选区格式保留段落继承样式。	Verify new styles in WeChat preview. Clearing selection formatting preserves inherited paragraph styles.
+文字颜色 · 应用	Apply text color
+文字背景色 · 应用	Apply highlight
+清除整段局部加粗	Clear all inline bold in paragraph
+清除选区格式保留段落继承样式。	Clearing selection formatting preserves inherited paragraph styles.
+拖动图片调整位置 · 文字可直接编辑	Drag images to reposition · Edit text directly
+更多	More
+人工确认	Manual confirmation
+复制前快速核对文章。本地检查不代表批准或发布。	Review the article before copying. Local checks do not constitute approval or publication.
+关闭检查	Close review
+检查进度	Review progress
+无需检查，直接复制	Skip review & copy
+复制已取消；请先完成未提交的文字修改或输入法组字。	Copy cancelled. Finish pending text edits or composition first.
+正文校验未通过，无法复制。请返回编辑器处理。	Article validation failed. Return to the editor before copying.
+确认跳过检查？	Skip review?
+将直接复制当前正文，未完成的检查项不会被标记为通过。原文保护及必要校验仍然有效。	The current article will be copied. Unfinished checks will remain unchecked. Source protection and required validation still apply.
+返回检查	Return to review
+确认跳过并复制	Confirm skip & copy
+取消	Cancel
+保留未修改区块样式；复杂的跨段落修改可能被拒绝。	Unchanged block styles are preserved. Complex multi-paragraph edits may be refused.
+未命名版本	Untitled version
+正在预检…	Checking backup…
+已请求下载备份。	Backup download requested.
+恢复完成。请打开独立工作区。	Restore complete. Open the separate workspace.
+无法安全应用该选区，请重新选择完整字符后重试。	Cannot safely apply to this selection. Select complete characters and try again.
+请先完成输入法组字。	Finish composing first.
+区块快捷格式	Block formats
+图片位置	Image placement
+无法读取视觉偏好；保留原记录。	Cannot read visual preferences; existing records preserved.
+已取消格式刷。	Format painter cancelled.
+已刷入格式 · 原文及局部加粗保留	Formatting applied · Text and inline bold preserved
+格式刷已就绪：点击目标段落；Esc 取消。	Format painter ready: click the target paragraph; Esc to cancel.
+请先选择非空段落，等待素材库就绪。	Select a non-empty paragraph and wait for the asset library.
+GPT 导入草稿	GPT-imported draft
+未关联草稿	Unlinked draft
+素材库位置已变更 · 本轮文字撤销记录已重置 / Image library placement changed; editing history reset	Image placements changed · Editing undo history reset
+当前图片：	Selected image:
+引言 · 浅蓝背景	Quote · Light blue background
+说话者署名 · 12px 右对齐	Speaker credit · 12px right aligned
+标准正文	Standard body
+重点强调	Key emphasis
+操作未应用	Edit not applied
+更多格式	More formatting
+浮动格式工具栏	Floating formatting toolbar
+选择颜色	Choose color
+应用选区颜色	Apply selection color
+恢复继承颜色	Reset to inherited color
+关闭浮动工具栏	Dismiss floating toolbar
+选择文字后显示快捷格式 · Alt+F10 聚焦工具栏	Select text for quick formatting · Alt+F10 to focus toolbar
+Backup exceeds 72 MiB / 备份超过 72 MiB	Backup exceeds 72 MiB
+Draft storage could not be read / 无法读取完整草稿库	Draft storage could not be read
+Image dimensions mismatch / 图片尺寸不符	Image dimensions mismatch
+Image size mismatch / 图片大小不符	Image size mismatch
+Invalid base64 image / 图片数据无效	Invalid base64 image
+Invalid image ID / 无效素材编号	Invalid image ID
+Invalid panel widths / 无效面板宽度	Invalid panel widths
+Invalid preferences / 无效偏好	Invalid preferences
+Unsupported backup / 不支持的备份	Unsupported backup
+Workspace ID collision / 工作区编号冲突	Workspace ID collision
+Ambiguous repeated paragraphs; use a precise selection. / 重复段落位置不明确。	Ambiguous repeated paragraphs; use a precise selection.
+Complex edit intersects formatting or image placement; use selected paragraph or detach image first. / 跨段修改涉及样式或图片，请分段处理。	Complex edit intersects formatting or image placement; use selected paragraph or detach image first.
+Image library not ready / 素材库未就绪	Image library not ready
+Source Lock / 原文已锁定	Source Lock
+Finish composing text before continuing / 请先完成输入法组字	Finish composing text before continuing
+Image library busy / 素材库正忙	Image library busy
+Image placement changed elsewhere; undo stopped / 素材位置已另行修改，已停止撤销	Image placement changed elsewhere; undo stopped
+Invalid block preset / 无效区块预设	Invalid block preset
+Invalid visual preferences / 无效视觉偏好	Invalid visual preferences
+Visual preferences unavailable / 视觉偏好不可用	Visual preferences unavailable
+Asset library is busy / 素材库正在处理	Asset library is busy
+Asset storage could not be read / 无法读取素材库	Asset storage could not be read
+Image no longer exists / 素材不存在	Image no longer exists
+加粗	Bold
+撤销（Ctrl+Z / Cmd+Z）	Undo (Ctrl+Z / Cmd+Z)
+重做（Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y）	Redo (Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y)
+内容导入	Content import
+本地解析文本和 HTML，不连接外部服务或自动发布。	Parse text and HTML locally; no external service or automatic publication.
+来源格式	Source format
+纯文本（正文原样）	Plain text (literal body)
+HTML（Word / 网页）	HTML (Word / web)
+HTML 不执行代码、不加载外部资源；不支持的内容会列出。PR 使用纯文本模式并核对原文。	HTML is not executed; external resources are not loaded. Unsupported content is listed. Use plain text for PR and verify the source.
+剪贴板纯文本备份（如有）	Plain-text clipboard fallback (if available)
+使用纯文本备份	Use plain-text fallback
+结构化预览（只读）	Structured preview (read only)
+已核对导入差异与不支持项	I reviewed import differences and unsupported items
+导入创建独立草稿，不覆盖原文章；可切回原草稿，Ctrl+Z 不跨草稿。	Import creates a separate draft. Switch back to the original; Ctrl+Z does not cross drafts.
+导入 GPT、Markdown、纯文本或 Word / 网页剪贴板	Import GPT, Markdown, plain text or Word / web clipboard
+HTML 格式策略	HTML formatting strategy
+尽量保留原格式	Preserve source formatting
+应用所选品牌模板	Apply selected brand template
+保留安全 HTTP(S) 链接（导出时生效）	Keep safe HTTP(S) links (active in export)
+导入本地文件	Import local file
+导入位置	Import destination
+创建独立草稿	Create separate draft
+插入当前选中段落之后	Insert after selected paragraph
+替换当前文章正文	Replace current article body
+本地解析文本和 HTML，不连接外部服务或自动发布。	Parse text, HTML and DOCX locally; no external services or publishing.
+
+应用	Apply
+清除	Clear
+
+高级排版设置	Advanced layout
+本段段前 px	Paragraph before · px
+本段段后 px	Paragraph after · px
+本段行距	Paragraph line height
+相邻图片及色块无缝衔接	Join adjacent images and color blocks
+
+导出前检查通过即可复制；微信发布前检查在转移后完成。本地检查不代表批准或发布。	Copy after pre-export checks; complete pre-publish checks after transfer. Local checks do not constitute approval or publication.
+已更新插图位置，可撤销。	Image placement updated. Undo available.

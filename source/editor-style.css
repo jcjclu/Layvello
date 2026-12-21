@@ -1,0 +1,164 @@
+/* Minimal workspace style. Article and reader typography are controlled separately. */
+.wes-editor-style-options button[aria-pressed="true"]{
+  color:var(--wes-accentText,#194e83);
+  background:var(--wes-selected,#e8f0fa);
+  border-color:currentColor;
+  font-weight:650;
+}
+.wes-editor-style-options button:focus-visible{
+  outline:2px solid var(--wes-focus,#356db2);
+  outline-offset:2px;
+}
+
+html[data-wes-editor-style="focus"]{
+  --wes-surface:#fff;
+  --wes-canvas:#f7f7f7;
+  --wes-raised:#f1f1f1;
+  --wes-hover:#ebebeb;
+  --wes-selected:#e8e8e8;
+  --wes-border:#bfbfbf;
+  --wes-divider:#dedede;
+  --wes-text:#202020;
+  --wes-muted:#545454;
+  --wes-accentText:#202020;
+  --wes-focus:#155cc1;
+  --wes-primarySurface:#202020;
+  --wes-primaryInk:#fff;
+  --wes-shadow:#0002;
+  --wes-actionInk:#174985;
+  --wes-actionSurface:#edf5ff;
+  --wes-successText:#17623c;
+  --wes-successSurface:#e8f6ed;
+  --wes-warningText:#854700;
+  --wes-warningSurface:#fff3dd;
+  --wes-dangerText:#9b271f;
+  --wes-dangerSurface:#ffebe8;
+  --surface:var(--wes-surface);
+  --canvas:var(--wes-canvas);
+  --border:var(--wes-divider);
+  --muted:var(--wes-muted);
+  --active:var(--wes-selected);
+  --ink:var(--wes-text);
+}
+html[data-wes-editor-style="focus"][data-wes-theme="dark"]{
+  --wes-surface:#212121;
+  --wes-canvas:#181818;
+  --wes-raised:#2b2b2b;
+  --wes-hover:#353535;
+  --wes-selected:#3b3b3b;
+  --wes-border:#626262;
+  --wes-divider:#383838;
+  --wes-text:#ededed;
+  --wes-muted:#c0c0c0;
+  --wes-accentText:#f4f4f4;
+  --wes-focus:#8bb9ff;
+  --wes-primarySurface:#ededed;
+  --wes-primaryInk:#181818;
+  --wes-shadow:#0008;
+  --wes-actionInk:#b1d3ff;
+  --wes-actionSurface:#243951;
+  --wes-successText:#99e3b2;
+  --wes-successSurface:#213e2c;
+  --wes-warningText:#ffd499;
+  --wes-warningSurface:#483721;
+  --wes-dangerText:#ffb1aa;
+  --wes-dangerSurface:#4c2b28;
+}
+
+html[data-wes-editor-style="focus"] :is(body,.visual){
+  background:var(--wes-canvas);
+  color:var(--wes-text);
+}
+html[data-wes-editor-style="focus"] :is(.workspace-header,.brandrow,.commandbar,#rightside){
+  background:var(--wes-surface);
+  border-color:var(--wes-divider);
+}
+html[data-wes-editor-style="focus"] :is(#rail,#leftside,.wes-settings-nav,.image-quick-stage){
+  background:var(--wes-canvas);
+  border-color:var(--wes-divider);
+}
+html[data-wes-editor-style="focus"] :is(.brandrow h1,.workspace-pane h2,.wes-settings-head h2){
+  color:var(--wes-text);
+  font-weight:650;
+}
+html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar) button:not(:disabled),
+html[data-wes-editor-style="focus"] :is(#workspace #rail button,#wesSettings .wes-settings-nav button){
+  border-radius:8px;
+}
+html[data-wes-editor-style="focus"] :is(.commandbar .commandgroup button:not(.primary),#rail button){
+  border-color:transparent;
+}
+html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar,#rail,.wes-settings-nav,.image-quick-tabs) button[aria-pressed="true"]{
+  color:var(--wes-accentText);
+  background:var(--wes-selected);
+  border-color:var(--wes-border);
+  font-weight:650;
+}
+html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar,#rail,#leftside,#rightside,.wes-settings,.image-quick,.image-hub,.mobile-preview,#wesDeliveryCenter) :is(button,input,select,summary):focus-visible{
+  outline:2px solid var(--wes-focus);
+  outline-offset:2px;
+}
+html[data-wes-editor-style="focus"] #openCanvasStudio:not(:disabled){
+  background:var(--wes-raised);
+  border-color:var(--wes-border);
+  color:var(--wes-text);
+}
+html[data-wes-editor-style="focus"] :is(#gptImport,#copy,#coverLayoutGenerate,#logoTrimSave,#wesDeliveryCenter .primary,#imageQuickStudio .image-quick-footer .primary):not(:disabled){
+  background:var(--wes-primarySurface);
+  border-color:var(--wes-primarySurface);
+  color:var(--wes-primaryInk);
+}
+html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar,#rail,.wes-settings-nav,.image-quick-tabs,.mobile-preview) button:not(:disabled):is(:hover,:focus-visible){
+  background:var(--wes-actionSurface);
+  color:var(--wes-actionInk);
+  border-color:var(--wes-focus);
+}
+html[data-wes-editor-style="focus"] :is(#copy,#coverLayoutGenerate,#logoTrimSave):not(:disabled):is(:hover,:focus-visible){
+  background:var(--wes-successSurface);
+  color:var(--wes-successText);
+  border-color:var(--wes-successText);
+}
+html[data-wes-editor-style="focus"] #navQA:not(:disabled):is(:hover,:focus-visible){
+  background:var(--wes-warningSurface);
+  color:var(--wes-warningText);
+  border-color:var(--wes-warningText);
+}
+html[data-wes-editor-style="focus"] :is(.image-replace-confirm,#assetRemove,#qaSkip):not(:disabled):is(:hover,:focus-visible){
+  background:var(--wes-dangerSurface);
+  color:var(--wes-dangerText);
+  border-color:var(--wes-dangerText);
+}
+html[data-wes-editor-style="focus"] :is(.wes-settings,.image-quick,.image-hub,.mobile-preview,#wesDeliveryCenter){
+  border-radius:14px;
+  border-color:var(--wes-border);
+  box-shadow:0 12px 40px var(--wes-shadow);
+}
+html[data-wes-editor-style="focus"] :is(#leftside,#rightside) :is(h3,.style-stack,details){
+  border-color:var(--wes-divider);
+}
+.brandrow [data-wes-tooltip]{position:relative}
+.brandrow [data-wes-tooltip]:is(:hover,:focus-visible)::after{
+  content:attr(data-wes-tooltip);position:absolute;z-index:20;inset-block-start:calc(100% + 6px);inset-inline-end:0;
+  padding:5px 8px;border-radius:5px;background:var(--wes-text,#202020);color:var(--wes-surface,#fff);
+  font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none;
+}
+@media(hover:hover) and (pointer:fine){
+  html[data-wes-editor-style="focus"] .brandrow :is(#wesSettingsButton,#workspaceTools){width:36px;min-height:34px;padding:0;justify-content:center}
+  html[data-wes-editor-style="focus"] .brandrow :is(#wesSettingsButton,#workspaceTools)>span{display:none}
+}
+@media(hover:none), (pointer:coarse){
+  html[data-wes-editor-style="focus"] .brandrow :is(#wesSettingsButton,#workspaceTools){width:auto;min-height:40px;padding-inline:8px}
+  html[data-wes-editor-style="focus"] .brandrow :is(#wesSettingsButton,#workspaceTools)>span{display:inline}
+  .brandrow [data-wes-tooltip]:hover:not(:focus-visible)::after{content:none}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar,#rail,.wes-settings-nav,.wes-theme-options,.image-quick-tabs,.mobile-preview,#wesDeliveryCenter) :is(button,summary){
+    transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease;
+  }
+  html[data-wes-editor-style="focus"] :is(.wes-settings,.image-hub)[open]{animation:wes-minimal-open 150ms ease-out}
+  @keyframes wes-minimal-open{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-wes-editor-style="focus"] :is(.brandrow,.commandbar,#rail,.wes-settings-nav,.wes-theme-options,.image-quick-tabs,.mobile-preview,#wesDeliveryCenter) :is(button,summary){transition:none}
+}

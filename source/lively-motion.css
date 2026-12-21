@@ -1,0 +1,39 @@
+/* Shared paint tokens on app-owned, transient pointer targets only. */
+html[data-wes-motion=full][data-wes-motion-style=lively] body button[data-wes-lively-hover=true] {
+  --wes-lively-gradient:radial-gradient(ellipse at var(--wes-light-x,50%) var(--wes-light-y,50%), rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 48%,transparent 76%);
+  --wes-lively-depth:inset 0 1px 2px #ffffff38,inset 0 -1px 2px #142b4021;
+}
+html[data-wes-motion=full][data-wes-motion-style=lively][data-wes-theme=dark] body button[data-wes-lively-hover=true] {
+  --wes-lively-gradient:radial-gradient(ellipse at var(--wes-light-x,50%) var(--wes-light-y,50%),rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 48%,transparent 76%);
+  --wes-lively-depth:inset 0 1px 2px #ffffff26,inset 0 -1px 2px #00000036;
+}
+html[data-wes-motion=full][data-wes-motion-style=lively] body button[data-wes-ui-role=primary][data-wes-lively-hover=true] {
+  --wes-lively-gradient:radial-gradient(ellipse at var(--wes-light-x,50%) var(--wes-light-y,50%),rgba(255,255,255,.09) 0%,transparent 70%);
+}
+html body button[data-wes-lively-hover=true]:disabled,html body button[data-wes-lively-hover=true][aria-disabled=true],html body button[data-wes-lively-hover=true].wes-action-complete,html body button[data-wes-lively-hover=true].wes-lock-attention {
+  --wes-lively-gradient:none!important;--wes-lively-depth:none!important;
+}
+/* Rotate only the settings glyph (one short turn per hover), not the control. */
+html[data-wes-motion=full][data-wes-motion-style=lively] #wesSettingsButton[data-wes-lively-hover=true] > svg {
+  transform-origin:center;animation:wesLivelyGear 440ms cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes wesLivelyGear{from{transform:rotate(0)}to{transform:rotate(60deg)}}
+html[data-wes-motion=full][data-wes-motion-style=lively] #lock[data-lock-motion=close] .wes-shackle {
+  animation:wesLivelyLatch 420ms ease-out both;
+}
+html[data-wes-motion=full][data-wes-motion-style=lively] #lock[data-lock-motion=open] .wes-shackle {
+  animation:wesLivelyRelease 420ms ease-out both;
+}
+@keyframes wesLivelyLatch{from{transform:rotate(-25deg) translateY(-2px)}70%{transform:rotate(2deg)}to{transform:none}}
+@keyframes wesLivelyRelease{from{transform:rotate(22deg) translateY(2px)}70%{transform:rotate(-4deg)}to{transform:none}}
+/* Actual completed operations get one small icon response; no fake completion. */
+html[data-wes-motion=full][data-wes-motion-style=lively] .wes-action-complete > svg {
+  animation:wesLivelyDone 280ms ease-out both;
+}
+@keyframes wesLivelyDone{0%,100%{transform:scale(1)}45%{transform:scale(1.13)}}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){
+ html[data-wes-motion-style=lively] body button[data-wes-lively-hover=true] {--wes-lively-gradient:none!important;--wes-lively-depth:none!important}
+ html[data-wes-motion-style=lively] #wesSettingsButton > svg,
+ html[data-wes-motion-style=lively] #lock .wes-shackle,
+ html[data-wes-motion-style=lively] .wes-action-complete > svg {animation:none!important}
+}

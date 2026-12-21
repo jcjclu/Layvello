@@ -1,0 +1,85 @@
+{
+  "schema": "wes-dual-metrics-lab2",
+  "groups": [
+    {
+      "intro": "河岸观察 · 虚构示例",
+      "cards": [
+        {
+          "label": "观察路线",
+          "value": "42 段",
+          "desc": "记录沿河步道的声音。",
+          "border": {
+            "sides": {
+              "top": true,
+              "right": false,
+              "bottom": false,
+              "left": false
+            },
+            "color": "#8BACA5",
+            "width": 1
+          }
+        },
+        {
+          "label": "记录时长",
+          "value": "78 min",
+          "desc": "观察晨间水面与光影。",
+          "border": {
+            "sides": {
+              "top": true,
+              "right": false,
+              "bottom": false,
+              "left": false
+            },
+            "color": "#8BACA5",
+            "width": 1
+          }
+        }
+      ],
+      "note": "示例数据，仅用于版式演示。",
+      "layout": {
+        "left": 50,
+        "gap": 16
+      }
+    },
+    {
+      "intro": "整理记录",
+      "cards": [
+        {
+          "label": "整理进度",
+          "value": "18 项",
+          "desc": "复核观察笔记与照片。",
+          "border": {
+            "sides": {
+              "top": true,
+              "right": false,
+              "bottom": false,
+              "left": false
+            },
+            "color": "#8BACA5",
+            "width": 1
+          }
+        },
+        {
+          "label": "复核主题",
+          "value": "城市漫步",
+          "desc": "关注空间与自然细节。",
+          "border": {
+            "sides": {
+              "top": true,
+              "right": false,
+              "bottom": false,
+              "left": false
+            },
+            "color": "#8BACA5",
+            "width": 1
+          }
+        }
+      ],
+      "note": "",
+      "layout": {
+        "left": 50,
+        "gap": 16
+      }
+    }
+  ]
+}

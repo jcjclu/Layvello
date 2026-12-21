@@ -1,0 +1,444 @@
+/* Gate28: icon geometry and semantic hierarchy; editor chrome only.
+   Ordinary commands are quiet. A selected mode, explicit primary action,
+   contextual overlay, swatch or danger/warning has its own meaningful state.
+   Never apply this policy to the article or the user's exported HTML. */
+html {
+  --wes-icon-hit:34px;
+  --wes-icon-glyph:20px;
+  --wes-icon-radius:7px;
+  --wes-icon-focus:var(--wes-focus,#477ea4);
+}
+/* Sizing is limited to toolbar positions: controls moved into menus keep their labels. */
+.brandrow .wm-header-actions #quickHelpTrigger,
+.brandrow .wm-header-actions #wesSettingsButton,
+.commandbar .wes-author-actions #newDraft,
+.commandbar .wes-author-actions #saveDraft,
+.commandbar .wes-author-actions #undo,
+.commandbar .wes-author-actions #redo,
+.commandbar .wes-verify-actions #copy,
+.commandbar .wes-verify-actions #moreMenu > summary,
+.editorbar .wes-editor-views > .wm-insert-action,
+.editorbar .wes-preview-tools > #jointPreview,
+.editorbar .wes-preview-tools > #openMobilePreview,
+.editorbar .wes-preview-tools > .wes-preview-more > summary,
+.wes-draft-actions > summary {
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center;
+  width:var(--wes-icon-hit)!important;height:var(--wes-icon-hit)!important;
+  min-width:var(--wes-icon-hit)!important;max-width:var(--wes-icon-hit)!important;
+  min-height:var(--wes-icon-hit)!important;max-height:var(--wes-icon-hit)!important;
+  flex:none;padding:0!important;line-height:1;border-radius:var(--wes-icon-radius);
+}
+@media(max-width:1050px){
+  .brandrow .wm-header-actions #workspaceTools {
+    box-sizing:border-box;width:var(--wes-icon-hit);height:var(--wes-icon-hit);
+    min-width:var(--wes-icon-hit);min-height:var(--wes-icon-hit);padding:0;
+  }
+}
+.brandrow .wm-header-actions #workspaceTools {height:var(--wes-icon-hit);min-height:var(--wes-icon-hit)}
+.brandrow .wm-header-actions > button > svg,
+.brandrow #quickHelpTrigger > svg,
+.commandbar .wes-author-actions #newDraft > svg,
+.commandbar .wes-author-actions #saveDraft > svg,
+.commandbar .wes-author-actions #undo > svg,
+.commandbar .wes-author-actions #redo > svg,
+.commandbar .wes-verify-actions #copy > svg,
+.commandbar .wes-verify-actions #moreMenu > summary > svg,
+.editorbar .wes-preview-tools > button > svg,
+.editorbar .wes-preview-tools > .wes-preview-more > summary > svg,
+.editorbar .wes-editor-modes > button > svg,
+.editorbar #articleMeta > summary > svg,
+.wes-draft-actions > summary > svg {
+  display:block;width:var(--wes-icon-glyph)!important;height:var(--wes-icon-glyph)!important;flex:none;margin:0;
+}
+.brandrow .wm-header-actions #quickHelpTrigger > svg {width:24px!important;height:24px!important}
+.brandrow .wm-save-summary .wm-image-warning svg {width:18px;height:18px}
+.wm-insert-glyph {width:22px;height:22px;flex-basis:22px}
+.wm-insert-glyph svg {width:22px!important;height:22px!important}
+/* The helper uses only its existing circular glyph, never another drawn ring. */
+.brandrow .wm-header-actions #quickHelpTrigger {position:relative;color:var(--wes-muted,#405770)}
+.brandrow .wm-header-actions #quickHelpTrigger::before {content:none!important}
+/* Neutral icon-only actions: a calm hover fill, not a second outline. */
+.brandrow .wm-header-actions #quickHelpTrigger,
+.brandrow .wm-header-actions #wesSettingsButton,
+.commandbar .wes-author-actions #newDraft,
+.commandbar .wes-author-actions #undo,
+.commandbar .wes-author-actions #redo,
+.commandbar .wes-verify-actions #copy,
+.commandbar .wes-verify-actions #moreMenu > summary,
+.editorbar .wes-editor-views > .wm-insert-action,
+.editorbar .wes-preview-tools > #openMobilePreview,
+.editorbar .wes-preview-tools > .wes-preview-more > summary,
+.wes-draft-actions > summary {
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;
+}
+.brandrow .wm-header-actions #quickHelpTrigger:hover,
+.brandrow .wm-header-actions #quickHelpTrigger[aria-expanded=true],
+.brandrow .wm-header-actions #wesSettingsButton:hover,
+.commandbar .wes-author-actions #newDraft:enabled:hover,
+.commandbar .wes-author-actions #undo:enabled:hover,
+.commandbar .wes-author-actions #redo:enabled:hover,
+.commandbar .wes-verify-actions #copy:enabled:hover,
+.commandbar .wes-verify-actions #moreMenu > summary:hover,
+.commandbar .wes-verify-actions #moreMenu[open] > summary,
+.editorbar .wes-editor-views > .wm-insert-action:enabled:hover,
+.editorbar .wes-preview-tools > #openMobilePreview:enabled:hover,
+.editorbar .wes-preview-tools > .wes-preview-more > summary:hover,
+.editorbar .wes-preview-tools > .wes-preview-more[open] > summary,
+.wes-draft-actions > summary:hover,
+.wes-draft-actions[open] > summary {
+  background:var(--wes-control-hover,#e8f0fa)!important;color:var(--wes-control-edge,#255586)!important;
+}
+/* Do not make disabled commands look usable. No change to behavior. */
+.commandbar #copy:disabled,.commandbar #newDraft:disabled,.commandbar #undo:disabled,.commandbar #redo:disabled,
+.editorbar .wm-insert-action:disabled,.editorbar #openMobilePreview:disabled {opacity:.48;cursor:default}
+.editorbar .wes-editor-modes > button.wes-tool-control {
+  height:30px;min-height:30px;border:0!important;box-shadow:none!important;
+}
+.editorbar .wes-editor-modes > button[aria-pressed=true],
+.editorbar .wes-editor-modes > button:enabled:hover {background:var(--wes-chrome-active)!important}
+@media(max-width:679px){
+  .editorbar .wes-editor-modes > button.wes-tool-control {width:30px;height:30px;padding:0}
+}
+@container wes-editor (max-width:650px){
+  .editorbar .wes-editor-modes > button.wes-tool-control {width:30px;height:30px;padding:0}
+}
+/* Narrow rail stays within its allocated column. Labeled rail is not forced square. */
+#workspace #rail button.iconbtn {border-radius:var(--wes-icon-radius);box-shadow:none!important}
+#workspace #rail button.iconbtn:not([aria-pressed=true]):not([aria-expanded=true]){
+  border-color:transparent!important;background:transparent!important;
+}
+#workspace #rail button.iconbtn:enabled:hover,
+#workspace #rail button.iconbtn[aria-pressed=true],
+#workspace #rail button.iconbtn[aria-expanded=true] {background:var(--wes-chrome-active,var(--wes-hover))!important}
+@media(max-width:1200px){
+  #workspace #rail button.iconbtn {width:36px!important;max-width:100%;height:36px!important;min-height:36px!important;min-width:0!important;padding:0!important}
+}
+@media(max-width:759px){
+  #workspace #rail button.iconbtn {width:30px!important;height:30px!important;min-height:30px!important;min-width:30px!important}
+}
+/* Close is a quiet, square command; danger color on hover, no permanent frame. */
+dialog button.wes-panel-close,
+dialog .workspace-dialog-head button.workspace-close,
+dialog button.wes-kit-close,
+#visualInsertDialog #visualInsertClose.wes-image-dialog-close,
+#placementDialog #placementCancel.wes-image-dialog-close {
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+dialog button.wes-panel-close:hover,
+dialog .workspace-dialog-head button.workspace-close:hover,
+dialog button.wes-kit-close:hover,
+#visualInsertDialog #visualInsertClose.wes-image-dialog-close:hover,
+#placementDialog #placementCancel.wes-image-dialog-close:hover {
+  background:var(--wes-dangerSurface,#fff1f0)!important;color:var(--wes-dangerText,#a62622)!important;
+}
+dialog button.wes-panel-close > svg,dialog button.workspace-close > svg,
+dialog button.wes-kit-close > svg {width:20px!important;height:20px!important;flex:none}
+/* Focus remains visible on older runtime or keyboard navigation. Modern pointer focus
+   suppresses only the extra outline, not the pressed state or hover fill. */
+.brandrow .wm-header-actions #quickHelpTrigger:focus,
+.brandrow .wm-header-actions #wesSettingsButton:focus,
+.commandbar .wes-author-actions #newDraft:focus,
+.commandbar .wes-author-actions #saveDraft:focus,
+.commandbar .wes-author-actions #undo:focus,
+.commandbar .wes-author-actions #redo:focus,
+.commandbar .wes-verify-actions #copy:focus,
+.commandbar .wes-verify-actions #moreMenu > summary:focus,
+.editorbar .wes-editor-views > .wm-insert-action:focus,
+.editorbar .wes-preview-tools > button:focus,
+.editorbar .wes-preview-tools > .wes-preview-more > summary:focus,
+.editorbar .wes-editor-modes > button:focus,
+#workspace #rail button.iconbtn:focus,
+dialog button.wes-panel-close:focus,
+dialog button.workspace-close:focus,
+dialog button.wes-kit-close:focus,
+dialog button.wes-image-dialog-close:focus {
+  outline:2px solid var(--wes-icon-focus)!important;outline-offset:1px!important;
+}
+@supports selector(:focus-visible){
+  .brandrow .wm-header-actions #quickHelpTrigger:focus:not(:focus-visible),
+  .brandrow .wm-header-actions #wesSettingsButton:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #newDraft:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #saveDraft:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #undo:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #redo:focus:not(:focus-visible),
+  .commandbar .wes-verify-actions #copy:focus:not(:focus-visible),
+  .commandbar .wes-verify-actions #moreMenu > summary:focus:not(:focus-visible),
+  .editorbar .wes-editor-views > .wm-insert-action:focus:not(:focus-visible),
+  .editorbar .wes-preview-tools > button:focus:not(:focus-visible),
+  .editorbar .wes-preview-tools > .wes-preview-more > summary:focus:not(:focus-visible),
+  .editorbar .wes-editor-modes > button:focus:not(:focus-visible),
+  #workspace #rail button.iconbtn:focus:not(:focus-visible),
+  dialog button.wes-panel-close:focus:not(:focus-visible),
+  dialog button.workspace-close:focus:not(:focus-visible),
+  dialog button.wes-kit-close:focus:not(:focus-visible),
+  dialog button.wes-image-dialog-close:focus:not(:focus-visible) {outline:none!important}
+}
+/* Intermediate workspaces need the same safe wrapping as phone-width windows;
+   do not move additional commands into the menu or hide labels. */
+@media(max-width:1050px){
+  .workspace-header .commandbar {flex-wrap:wrap!important;gap:6px!important}
+  .commandbar .wes-verify-actions {flex-wrap:wrap;min-width:0}
+}
+#wesSettings #wesSettingsClose,#wesTourClose {
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;min-width:36px;min-height:36px;flex:none;padding:0;
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:var(--wes-icon-radius);
+}
+#wesSettings #wesSettingsClose > svg,#wesTourClose > svg {width:20px!important;height:20px!important}
+#wesSettings #wesSettingsClose:hover,#wesTourClose:hover {background:var(--wes-dangerSurface,#fff1f0)!important;color:var(--wes-dangerText,#a62622)!important}
+#wesSettings #wesSettingsClose:focus,#wesTourClose:focus {outline:2px solid var(--wes-icon-focus)!important;outline-offset:1px!important}
+@supports selector(:focus-visible){
+  #wesSettings #wesSettingsClose:focus:not(:focus-visible),#wesTourClose:focus:not(:focus-visible){outline:none!important}
+}
+@media(pointer:coarse){
+  #wesSettings #wesSettingsClose,#wesTourClose {width:44px;height:44px;min-width:44px;min-height:44px}
+}
+/* Explicit desktop icon labels: in overflow the same commands keep full labels.
+   Do not rely on :is() support for compact sizing or allow label fragments. */
+.commandbar .wes-author-actions #undo > .wes-command-label,
+.commandbar .wes-author-actions #redo > .wes-command-label,
+#workspace #rail button.iconbtn > .rail-label {display:none!important}
+#workspace #rail button.iconbtn {width:36px!important;height:36px!important;min-height:36px!important;max-width:100%;padding:0!important;justify-content:center}
+@media(max-width:759px){
+  #workspace #rail button.iconbtn {width:30px!important;height:30px!important;min-height:30px!important}
+}
+.commandbar .wes-author-actions #historyMenu > summary,
+.commandbar .wes-author-actions #openCanvasStudio,
+.commandbar .wes-author-actions #articleOperationHistory {
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;position:relative;
+  width:var(--wes-icon-hit)!important;height:var(--wes-icon-hit)!important;
+  min-width:var(--wes-icon-hit)!important;min-height:var(--wes-icon-hit)!important;
+  max-width:var(--wes-icon-hit)!important;max-height:var(--wes-icon-hit)!important;
+  padding:0!important;flex:none;border:1px solid transparent!important;box-shadow:none!important;
+  background:transparent!important;border-radius:var(--wes-icon-radius);
+}
+.commandbar .wes-author-actions #historyMenu > summary > span:not(.wes-version-unread),
+.commandbar .wes-author-actions #openCanvasStudio > span,
+.commandbar .wes-author-actions #articleOperationHistory > span {display:none!important}
+.commandbar .wes-author-actions #historyMenu > summary::after {content:none!important}
+.commandbar .wes-author-actions #historyMenu > summary::-webkit-details-marker {display:none}
+.commandbar .wes-author-actions #historyMenu > summary > svg,
+.commandbar .wes-author-actions #openCanvasStudio > svg,
+.commandbar .wes-author-actions #articleOperationHistory > svg {display:block;width:20px!important;height:20px!important;flex:none;margin:0}
+.commandbar .wes-author-actions #historyMenu > summary > .wes-version-unread:not([hidden]) {
+  display:block;position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#167648;
+}
+[data-wes-theme=dark] .commandbar .wes-author-actions #historyMenu > summary > .wes-version-unread:not([hidden]) {background:#6bce98}
+.commandbar .wes-author-actions #historyMenu > summary:hover,
+.commandbar .wes-author-actions #historyMenu[open] > summary,
+.commandbar .wes-author-actions #openCanvasStudio:enabled:hover,
+.commandbar .wes-author-actions #articleOperationHistory:enabled:hover {background:var(--wes-control-hover,#e8f0fa)!important;color:var(--wes-control-edge,#255586)!important}
+.commandbar .wes-author-actions #historyMenu > summary:focus,
+.commandbar .wes-author-actions #openCanvasStudio:focus,
+.commandbar .wes-author-actions #articleOperationHistory:focus {outline:2px solid var(--wes-icon-focus)!important;outline-offset:1px!important}
+@supports selector(:focus-visible){
+  .commandbar .wes-author-actions #historyMenu > summary:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #openCanvasStudio:focus:not(:focus-visible),
+  .commandbar .wes-author-actions #articleOperationHistory:focus:not(:focus-visible){outline:none!important}
+}
+@media(max-width:679px){
+  .workspace-header .commandbar #gptImport {
+    width:var(--wes-icon-hit)!important;height:var(--wes-icon-hit)!important;
+    min-width:var(--wes-icon-hit)!important;min-height:var(--wes-icon-hit)!important;max-width:var(--wes-icon-hit)!important;
+    padding:0!important;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .workspace-header .commandbar #gptImport > .wes-tool-label{display:none!important}
+  .workspace-header .commandbar #gptImport > svg {display:block!important;width:20px!important;height:20px!important;flex:none}
+}
+@media(max-width:360px){
+  .editorbar {grid-template-columns:minmax(0,1fr)}
+  .editorbar .wes-editor-views {width:100%;flex-wrap:wrap}
+  .editorbar .wes-preview-tools {justify-self:end}
+}
+/* Preserve the previously larger direct touch targets without changing article widths. */
+@media(pointer:coarse){
+  html {--wes-icon-hit:40px}
+}
+/* A compact history trigger has exactly one glyph. The old chevron is useful
+   with the text label but would overflow the square icon-only target. */
+.commandbar .wes-author-actions #historyMenu > summary > svg:not(:first-child) {display:none!important}
+
+/* Gate29 — approved Quiet Precision. Use the existing icon-policy layer rather
+   than another stylesheet. [data-wes-ui-role] is assigned only to app-owned
+   chrome by interaction-policy.js. Content paper, canvas and export excluded.
+   Local rules own positioning/layout; role rules own visual feedback. */
+html {
+  --wes-role-hover:var(--wes-hover,#e8f0fa);
+  --wes-role-press:var(--wes-selected,#d7e5f4);
+  --wes-role-selected:var(--wes-selected,#e7eef7);
+  --wes-role-line:var(--wes-border,#c7d2df);
+  --wes-role-focus:var(--wes-focus,#477ea4);
+  --wes-role-ink:var(--wes-text,#26364e);
+  --wes-role-surface:var(--wes-surface,#fff);
+}
+html body [data-wes-ui-role] {
+  border-radius:var(--wes-radius-control)!important;
+  transition:background-color var(--wes-duration-state) var(--wes-ease-out),
+    color var(--wes-duration-state) var(--wes-ease-out),
+    border-color var(--wes-duration-state) var(--wes-ease-out)!important;
+  box-shadow:none!important;
+}
+/* Palette/visual choice and application input keep their meaningful boundary. */
+html body [data-wes-ui-role=choice]{border-radius:var(--wes-radius-panel)!important}
+html body [data-wes-ui-role=field]{transition:border-color var(--wes-duration-state) var(--wes-ease-out)!important}
+html body [data-wes-ui-role=quiet],
+html body [data-wes-ui-role=close],
+html body [data-wes-ui-role=menu] {
+  background:transparent!important;
+  border-color:transparent!important;
+  color:var(--wes-role-ink)!important;
+}
+/* Preserve a useful boundary on actual selected state, not just hover. */
+html body [data-wes-ui-role=secondary] {
+  background:var(--wes-role-surface)!important;
+  border-color:var(--wes-role-line)!important;
+  color:var(--wes-role-ink)!important;
+}
+html body [data-wes-ui-role=primary],
+html .workspace-header .commandbar #gptImport,
+html .workspace-header .commandbar #wesDeliveryOpen.wm-delivery-primary {
+  background:var(--wes-primarySurface,#285a6d)!important;
+  color:var(--wes-primaryInk,#fff)!important;
+  border-color:var(--wes-primarySurface,#285a6d)!important;
+}
+html body [data-wes-ui-role=quiet]:not(:disabled):not([aria-disabled=true]):hover,
+html body [data-wes-ui-role=menu]:not(:disabled):not([aria-disabled=true]):hover,
+html body [data-wes-ui-role=disclosure]:not([aria-disabled=true]):hover,
+html body [data-wes-ui-role=toggle]:not(:disabled):not([aria-disabled=true]):not([aria-pressed=true]):not([aria-pressed=mixed]):not([aria-selected=true]):hover {
+  background:var(--wes-role-hover)!important;
+  color:var(--wes-role-ink)!important;
+}
+html body [data-wes-ui-role=secondary]:not(:disabled):not([aria-disabled=true]):hover {
+  background:var(--wes-role-hover)!important;
+  border-color:var(--wes-control-edge)!important;
+  color:var(--wes-role-ink)!important;
+}
+html body [data-wes-ui-role=close]:not(:disabled):hover {
+  background:var(--wes-dangerSurface,#fff1f0)!important;
+  color:var(--wes-dangerText,#a62622)!important;
+}
+html body [data-wes-ui-role=primary]:not(:disabled):not([aria-disabled=true]):hover,
+html .workspace-header .commandbar #gptImport:enabled:hover,
+html .workspace-header .commandbar #wesDeliveryOpen.wm-delivery-primary:enabled:hover{
+  background:var(--wes-primaryHover,var(--wes-primarySurface))!important;
+  border-color:var(--wes-primaryHover,var(--wes-primarySurface))!important;
+}
+html body [data-wes-ui-role=quiet][aria-expanded=true],
+html body [data-wes-ui-role=toggle][aria-pressed=true],
+html body [data-wes-ui-role=toggle][aria-selected=true]{
+  background:var(--wes-role-selected)!important;
+  color:var(--wes-role-ink)!important;
+}
+html body [data-wes-ui-role=toggle][aria-pressed=true]:not(.wes-tool-control):not(.iconbtn),
+html body [data-wes-ui-role=toggle][aria-selected=true]{
+  border-color:var(--wes-control-edge)!important;
+}
+html body [data-wes-ui-role=choice][aria-pressed=true],
+html body [data-wes-ui-role=choice][aria-selected=true]{
+  border-color:var(--wes-control-edge)!important;
+}
+html body [data-wes-ui-role=choice]:not(:disabled):hover{border-color:var(--wes-control-edge)!important}
+html body [data-wes-ui-role]:not(:disabled):not([aria-disabled=true]):active{
+  transition-duration:var(--wes-duration-press)!important;
+}
+html body [data-wes-ui-role=quiet]:not(:disabled):not([aria-disabled=true]):active,
+html body [data-wes-ui-role=menu]:not(:disabled):not([aria-disabled=true]):active,
+html body [data-wes-ui-role=secondary]:not(:disabled):not([aria-disabled=true]):active,
+html body [data-wes-ui-role=toggle]:not(:disabled):not([aria-disabled=true]):active,
+html body [data-wes-ui-role=disclosure]:not([aria-disabled=true]):active{
+  background:var(--wes-role-press)!important;
+}
+html body [data-wes-ui-role=primary]:not(:disabled):not([aria-disabled=true]):active{
+  background:var(--wes-primaryHover,var(--wes-primarySurface))!important;
+}
+/* Primary save is not a permanent success status. Labeled overflow stays labeled. */
+html .commandbar #saveDraft,
+html[data-wes-editor-style=focus] .commandbar #saveDraft,
+html[data-wes-editor-style=classic] .commandbar #saveDraft{
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--wes-role-ink)!important;
+}
+html .commandbar #saveDraft:enabled:hover {background:var(--wes-role-hover)!important}
+html .commandbar #saveDraft:enabled:active {background:var(--wes-role-press)!important}
+html body [data-wes-ui-role].wes-action-complete{
+  background:var(--wes-successSurface,#e8f6ef)!important;color:var(--wes-successText,#17633c)!important;
+}
+html body button[data-wes-ui-role]:disabled,
+html body button[data-wes-ui-role][aria-disabled=true]{opacity:.48;cursor:default}
+html body [data-wes-ui-role]:focus {
+  outline:2px solid var(--wes-role-focus)!important;outline-offset:1px!important;
+}
+@supports selector(:focus-visible){
+  html body [data-wes-ui-role]:focus:not(:focus-visible){outline:none!important}
+  html body [data-wes-ui-role]:focus-visible{outline:2px solid var(--wes-role-focus)!important;outline-offset:1px!important}
+}
+html body [data-wes-ui-size=close] {
+  box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:none;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;
+}
+html body [data-wes-ui-size=close] > svg{width:20px!important;height:20px!important;flex:none;margin:0}
+html body [data-wes-ui-size=dense]{
+  box-sizing:border-box;min-width:28px!important;min-height:28px!important;width:28px!important;height:28px!important;
+  padding:0!important;display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+html body [data-wes-ui-size=edge] {width:30px!important;height:30px!important;min-height:30px!important;min-width:30px!important}
+html body [data-wes-ui-size=regular] {min-height:34px!important}
+#visualInsertDialog footer button,#visualInsertDialog .media-dialog-foot button,
+#wmEditor footer button,#wmMixedDialog footer button,#imageStudioHub footer button{
+ min-height:36px!important;
+}
+/* Preserve existing form geometry while aligning modal actions and small disclosures. */
+#gptCancel,#wmCancel,#wmApply,#wmMixedCancel,#wmMixedApply,#visualInsertCancel,#visualInsertConfirm,#fpClose,
+#mobilePreviewClose,#imageHubEdit,#imageHubDesign,#imageHubAdd {min-height:36px!important}
+#gptReadClipboard,#gptAdvancedSummary,#gptEditSummary,#gptSourceSummary,#gptDiagnosticsSummary {min-height:30px!important}
+#floatingFormat .float-mark {width:30px;height:30px}
+#canvasStudio .vbar button {min-height:34px!important}
+#visualContext button {min-height:34px}
+.wm-preview-info {width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;border-radius:var(--wes-radius-control)!important}
+.wes-editor-modes button.wes-tool-control{border-radius:5px!important}
+/* Three elevation levels; app dialogs/popovers only, not the article's paper. */
+html body dialog {
+  border-radius:var(--wes-radius-modal)!important;
+  box-shadow:var(--wes-shadow-modal)!important;
+}
+html body .visual-context,html body #floatingFormat,html body .wm-tooltip,
+html body .wes-color-popover,html body #quickHelpPanel,html body .moremenu > .menu,
+html body .wes-preview-more-menu,html body .wes-draft-actions-menu,html body #galleryMoreMenu{
+  border-radius:var(--wes-radius-panel)!important;box-shadow:var(--wes-shadow-popover)!important;
+}
+html[data-wes-motion=full] body dialog[open]{animation:wesQuietModal var(--wes-duration-entry) var(--wes-ease-out) both!important}
+@keyframes wesQuietModal {from{opacity:.82}to{opacity:1}}
+html[data-wes-motion=reduce] body dialog,
+html[data-wes-motion=reduce] body [data-wes-ui-role],
+html[data-wes-motion=reduce] body [data-wes-ui-role] > svg,
+html[data-wes-motion=reduce] body .wes-shared-disclosure > svg{
+ animation:none!important;transition:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body dialog,html body [data-wes-ui-role],html body [data-wes-ui-role] > svg{animation:none!important;transition:none!important}
+}
+@media(pointer:coarse){
+ html{--wes-icon-hit:40px}
+ html body [data-wes-ui-size=close]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+}
+
+/* Inline editor control overlays are existing chrome, not article layout.
+   Their dimensions/visibility remain governed by gallery/native editor rules. */
+#preview .gallery-preview-tools button,#preview .wm-native-bar button{
+ border-radius:var(--wes-radius-control)!important;box-shadow:none!important;
+ transition:background-color var(--wes-duration-state) var(--wes-ease-out),color var(--wes-duration-state) var(--wes-ease-out),border-color var(--wes-duration-state) var(--wes-ease-out)!important;
+}
+html[data-wes-motion=reduce] #preview .gallery-preview-tools button,
+html[data-wes-motion=reduce] #preview .wm-native-bar button{transition:none!important}
+#galleryInspector button[data-wes-ui-role=close]{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+
+/* High-impact operations stay recognizably dangerous; ordinary style reset is quiet. */
+html body [data-wes-ui-role=danger]:not(:disabled){
+ color:var(--wes-dangerText,#a62622)!important;
+}
+html body [data-wes-ui-role=danger]:not(:disabled):hover{
+ background:var(--wes-dangerSurface,#fff1f0)!important;
+ color:var(--wes-dangerText,#a62622)!important;
+}
+html body #qaSkipConfirm #qaSkipProceed:not(:disabled){
+ background:var(--wes-dangerText,#a62622)!important;color:var(--wes-surface,#fff)!important;
+}

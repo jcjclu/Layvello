@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>WES · 横滑提示样例</title>
+<style>
+:root {color-scheme:light dark;--paper:light-dark(#f5f2eb,#171e26);--panel:light-dark(#fffdf8,#222c37);--ink:light-dark(#182d3a,#edf2f7);--muted:light-dark(#495b66,#b2c2d0);--line:light-dark(#c6cfd0,#536171);--accent:light-dark(#215a70,#9ad1e7);}
+* {box-sizing:border-box;}
+body {max-width:1060px;margin:auto;padding:clamp(16px,5vw,56px);background:var(--paper);color:var(--ink);font:14px/1.6 system-ui,sans-serif;}
+h1 {margin:0;font:650 clamp(25px,4.5vw,44px)/1.2 system-ui,sans-serif;letter-spacing:-.02em;}
+.intro {max-width:580px;margin:9px 0 24px;color:var(--muted);}
+#samples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.example {min-width:0;padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel);}
+header {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+h2 {font-size:15px;margin:0;}
+button {font:inherit;font-size:12px;padding:4px 8px;min-height:32px;background:var(--panel);color:var(--accent);border:1px solid var(--line);border-radius:6px;cursor:pointer;}
+button:focus-visible,.rail:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.hint {display:flex;align-items:center;justify-content:flex-end;min-height:28px;gap:8px;margin:5px 0 2px;color:var(--muted);font-size:12px;pointer-events:none;transition:opacity 180ms ease-out;}
+.hint.wes-cue-dismissed {opacity:0;}
+.rail {display:flex;gap:9px;overflow-x:auto;min-width:0;scroll-snap-type:x proximity;padding:1px 2px 6px;}
+.rail img {flex:0 0 82%;width:82%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:7px;scroll-snap-align:start;}
+.mark {width:34px;height:20px;position:relative;display:inline-grid;place-items:center;flex:none;color:var(--accent);}
+.mark i {position:absolute;display:block;font-style:normal;}
+.mark img {display:block;width:34px;height:auto;}
+.guide i {width:27px;height:12px;left:0;background:currentColor;clip-path:polygon(0 5px,23px 5px,19px 1px,20px 0,27px 6px,20px 12px,19px 11px,23px 7px,0 7px);}
+.double i {width:7px;height:7px;top:6px;left:9px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);opacity:.55;}
+.double i+i {left:16px;opacity:1;}
+.track::before {content:"";width:28px;height:3px;border-radius:4px;background:currentColor;opacity:.34;}
+.track i {width:9px;height:5px;border-radius:3px;left:3px;background:currentColor;}
+.cards i {width:12px;height:12px;top:4px;left:9px;border:1px solid;border-radius:2px;opacity:.55;}
+.cards i+i {left:15px;opacity:1;background:var(--panel);}
+.steps i {width:5px;height:5px;left:6px;top:7px;border-radius:50%;background:currentColor;opacity:.5;}
+.steps i:nth-child(2){left:14px;}.steps i:nth-child(3){left:22px;}
+.is-running .guide i {animation:glide 1.35s cubic-bezier(.36,.03,.24,1) 2;}
+.is-running .double i {animation:chevron 1.35s ease-in-out 2;}
+.is-running .double i+i {animation-delay:150ms;}
+.is-running .track i {animation:track 1.35s cubic-bezier(.36,.03,.24,1) 2;}
+.is-running .cards i+i {animation:peek 1.35s ease-in-out 2;}
+.is-running .steps i {animation:dot 1.35s ease-in-out 2;}
+.is-running .steps i:nth-child(2){animation-delay:130ms;}.is-running .steps i:nth-child(3){animation-delay:260ms;}
+.wes-cue-dismissed .mark i {animation:none;}
+@keyframes glide {0%,100% {transform:translateX(0);}52%,70% {transform:translateX(7px);}}
+@keyframes chevron {0%,100% {transform:translateX(0) rotate(45deg);opacity:.55;}52%,70% {transform:translateX(5px) rotate(45deg);opacity:1;}}
+@keyframes track {0%,100% {transform:translateX(0);}52%,70% {transform:translateX(18px);}}
+@keyframes peek {0%,100% {transform:translateX(0);}52%,70% {transform:translateX(6px);}}
+@keyframes dot {0%,100% {transform:scale(1);opacity:.5;}40%,55% {transform:scale(1.42);opacity:1;}}
+@media (max-width:660px) {#samples {grid-template-columns:minmax(0,1fr);}.example {padding:12px;}}
+@media (prefers-reduced-motion:reduce) {.hint {transition:none;}.example .mark i {animation:none!important;}}
+</style>
+</head>
+<body>
+<h1>横滑提示样例</h1>
+<p class="intro">向左滑动图集，比较七种提示。图集横向移动后，提示淡出。</p>
+<main id="samples"></main>
+<script>
+/*SCROLL_CUE_RUNTIME*/
+const images = /*SCROLL_CUE_IMAGES*/[];
+const waves = /*SCROLL_CUE_WAVES*/{};
+const variants=[['guide','轻推箭头',1],['double','双箭头递进',2],['track','滑轨提示',1],['cards','卡片接力',2],
+  ['steps','三点引导',3],['wave3','三枚三角渐隐',0],['wave4','四枚三角渐隐',0]];
+function make(tag,content){const node=document.createElement(tag);if(content)node.textContent=content;return node;}
+const wavePlayers=new Map();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let replays=0;
+reduced.addEventListener('change',()=>wavePlayers.forEach(player=>player.update()));
+document.addEventListener('visibilitychange',()=>wavePlayers.forEach(player=>player.update()));
+const sampleObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const player=wavePlayers.get(entry.target);
+    if(player){player.visible=entry.intersectionRatio>=.6;player.update();}
+    else if(entry.intersectionRatio>=.6){entry.target.classList.add('is-running');sampleObserver.unobserve(entry.target);}
+  }
+},{threshold:.6});
+for(const [key,name,count] of variants){
+  const sample=make('section');sample.className='example';sample.dataset.cue=key;
+  const header=make('header'), title=make('h2',name), replay=make('button','重播提示');
+  replay.type='button';replay.setAttribute('aria-label','重播'+name);
+  header.append(title,replay);
+  const cue=make('div');cue.className='hint';
+  const mark=make('span');mark.className='mark '+key;mark.setAttribute('aria-hidden','true');
+  const asset=waves[key];
+  if(asset){
+    const image=make('img');image.alt='';mark.append(image);
+    wavePlayers.set(sample,{visible:false,playing:null,update(force=false){
+      const playing=this.visible&&!reduced.matches&&!document.hidden&&!cue.classList.contains('wes-cue-dismissed');
+      if(force||playing!==this.playing){
+        this.playing=playing;
+        image.src=playing?asset.gif.replace('image/gif;','image/gif;replay='+(++replays)+';'):asset.poster;
+      }
+    }});
+  }else for(let i=0;i<count;i++)mark.append(make('i'));
+  cue.append(make('span','左滑查看更多'),mark);
+  const rail=make('div');rail.className='rail';rail.tabIndex=0;rail.setAttribute('role','region');rail.setAttribute('aria-label',name+'演示图集');
+  images.forEach((source,index)=>{const img=make('img');img.src=source;img.alt=['蓝绿山形','赭色山形','紫色山形'][index];rail.append(img);});
+  sample.append(header,cue,rail);document.getElementById('samples').append(sample);
+  const controller=WESGalleryScrollCue.bind(rail,cue,{onChange:()=>wavePlayers.get(sample)?.update()});
+  sampleObserver.observe(sample);
+  replay.onclick=()=>{
+    controller.replay();
+    if(asset){wavePlayers.get(sample).update(true);return;}
+    sample.classList.remove('is-running');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sample.classList.add('is-running')));
+  };
+}
+</script>
+</body>
+</html>

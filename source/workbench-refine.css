@@ -1,0 +1,238 @@
+html[data-wes-theme=light]{color-scheme:light}html[data-wes-theme=dark]{color-scheme:dark}
+html .brandrow [data-wes-tooltip]::after{content:none!important}
+.wm-tooltip{position:fixed;z-index:2147483640;pointer-events:none;max-width:min(300px,85vw);white-space:normal;overflow-wrap:anywhere;border:1px solid var(--wes-border,#aaa);background:var(--wes-raised,var(--wes-surface,#fff));color:var(--wes-text,#222);box-shadow:0 3px 12px #00000020;padding:7px 10px;border-radius:6px;font:12px/1.45 system-ui,sans-serif}
+.wm-tooltip[hidden]{display:none}
+.workspace-header .commandbar #wesDeliveryOpen.wm-delivery-primary{display:inline-flex!important;gap:6px;padding:6px 10px!important;background:var(--wes-primarySurface,#795439)!important;color:var(--wes-primaryInk,#fff)!important;border-color:transparent!important;width:auto!important;min-width:max-content;transition:background-color var(--wes-duration-state) var(--wes-ease-out)}
+.workspace-header .commandbar #wesDeliveryOpen.wm-delivery-primary>span{display:inline!important;font-weight:600}
+.workspace-header .commandbar #copy.wm-copy-secondary{color:var(--wes-text,#222)!important;padding:0!important;justify-content:center}
+.workspace-header .commandbar #copy.wm-copy-secondary>svg{display:block!important}
+.wm-network{display:inline-flex;align-items:center;gap:5px;flex:none;border:0!important;background:transparent!important;color:var(--wes-muted,#666);padding:4px;font-size:11px;white-space:nowrap}
+.wm-network i{width:7px;height:7px;border-radius:50%;background:#8a9196;border:1px solid #5555;flex:none}
+.wm-network[data-state=online] i{background:#27a66a}.wm-network[data-state=unavailable] i{background:#cd625d}
+/* Save, media warning and connectivity share one compact status cluster. */
+.wm-save-summary,.wm-header-actions{display:flex;align-items:center;gap:4px;min-width:0}
+.wm-header-actions{gap:6px;flex:none}
+.wm-save-summary #storageState{position:static;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandrow .wm-save-summary :is(.wm-image-warning,.wm-network){width:28px;height:28px;min-width:28px;min-height:28px;display:inline-grid;place-items:center;flex:none;padding:0!important;border:0!important;box-shadow:none;background:transparent;border-radius:6px}
+.brandrow .wm-save-summary .wm-image-warning{color:var(--wes-warningText,#9a5b1d)}
+.brandrow .wm-save-summary .wm-image-warning[data-severity=danger]{color:var(--wes-dangerText,#a4262c)}
+.brandrow .wm-save-summary .wm-image-warning[hidden]{display:none}
+.brandrow .wm-save-summary .wm-image-warning:is(:hover,:focus-visible){background:var(--wes-hover,#eee);animation:none}
+/* Attention is granted by the per-draft issue detector, never by hover leave or rerender. */
+@keyframes wmWarningPulse{0%,100%{background-color:transparent}25%,55%{background-color:var(--wes-warningSurface,#fff2dc)}}
+html[data-wes-motion=full] .brandrow .wm-image-warning[data-wes-attention=true]{animation:wmWarningPulse 1.8s var(--wes-ease-out) 2}
+html[data-wes-motion=full] .brandrow .wm-image-warning[data-wes-attention=true][data-severity=danger]{--wes-warningSurface:var(--wes-dangerSurface,#fff1f0)}
+html[data-wes-motion=reduce] .brandrow .wm-image-warning{animation:none!important}
+.brandrow .wm-save-summary .wm-network i{width:9px;height:9px}
+.wm-preview-info{display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;width:19px;height:19px;min-height:19px;padding:0!important;font:italic 600 12px Georgia,serif;border:0!important;background:transparent!important;color:var(--wes-muted,#666);border-radius:4px!important;box-shadow:none!important}.wm-preview-info:focus-visible{outline:2px solid var(--wes-focus,#477ea4);outline-offset:1px}
+.wm-launch{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* A unified, static insert icon family. The + appears only on interaction. */
+.wm-insert-action{display:inline-flex!important;align-items:center;gap:6px;justify-content:center}
+.wm-insert-glyph{position:relative;width:20px;height:20px;display:inline-grid!important;place-items:center;flex:0 0 20px;color:currentColor}
+.wm-insert-glyph svg{width:20px!important;height:20px!important;display:block!important;overflow:visible}
+.wm-add-badge{position:absolute;top:-3px;left:-3px;min-width:11px;height:11px;line-height:10px;font:700 11px/10px system-ui,sans-serif;text-align:center;border-radius:4px;background:var(--wes-raised,#fff);color:var(--wes-accentText,#247a6d);opacity:0;pointer-events:none;transition:opacity .15s}
+.wm-insert-action:hover .wm-add-badge,.wm-insert-action:focus-visible .wm-add-badge{opacity:1}
+.editorbar .wm-insert-action{min-height:var(--wes-control-h,34px);padding-block:5px}
+.workspace-header .commandbar #formatGuideOpen.wm-assistant-action{border:0!important;box-shadow:none!important;background:transparent!important;min-width:36px;width:auto;padding:5px 8px;gap:6px;border-radius:7px;isolation:isolate}
+#formatGuideOpen.wm-assistant-action:focus-visible{outline:2px solid var(--wes-focus,#477ea4);outline-offset:2px}
+#formatGuideOpen.wm-assistant-action>span.wm-ai-glyph{display:grid!important;position:relative;width:24px;height:24px;flex:0 0 24px;place-items:center}
+.wm-ai-core{display:block;font:800 19px/1 system-ui,sans-serif;font-style:normal;letter-spacing:-.08em;color:#2686aa;background:linear-gradient(115deg,#169e9c,#367fd6 55%,#a05ed8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1;padding-right:2px}
+.wm-ai-glyph:before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#2878e8,#27d4c2,#9b53db,#efaa64,#2878e8);filter:blur(7px);opacity:0;transition:opacity .25s;pointer-events:none}
+html[data-wes-motion=full] #formatGuideOpen:hover .wm-ai-glyph:before{opacity:.55}
+@keyframes wmHalo{0%,100%{opacity:.38}50%{opacity:.75}}
+@media(prefers-reduced-motion:no-preference){html[data-wes-motion=full] #formatGuideOpen:hover .wm-ai-glyph:before{animation:wmHalo 2.8s ease-in-out infinite}}
+html[data-wes-motion=reduce] .wm-add-badge,html[data-wes-motion=reduce] .wm-ai-glyph:before{transition:none!important;animation:none!important}
+html[data-wes-motion=reduce] .wm-ai-glyph:before{opacity:0!important}
+/* The primary delivery command remains reachable without an overflow menu. */
+@media(max-width:679px){
+ .workspace-header .commandbar{flex-wrap:wrap!important;gap:5px!important;justify-content:space-between}
+ .commandbar .wes-verify-actions{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+ .workspace-header .commandbar #wesDeliveryOpen.wm-delivery-primary{padding-inline:7px!important}
+ .editorbar .wes-editor-views > #metricsDelivery{width:var(--wes-control-h,34px);padding-inline:0;justify-content:center;flex:none}
+ .editorbar .wes-editor-views > #metricsDelivery>span:last-child{display:none}
+ .editorbar .wes-editor-views> #galleryAdd .wes-tool-label,.editorbar .wes-editor-modes .wes-tool-label,#articleMeta>summary .wes-tool-label{display:none!important}
+ .editorbar .wes-editor-views> #galleryAdd,.editorbar #articleMeta>summary{width:var(--wes-control-h,34px);padding-inline:0}
+ .editorbar .wes-editor-modes>button{width:30px;padding-inline:0}
+ .editorbar .wes-editor-views{flex-wrap:wrap}
+}
+@media(max-width:759px){
+ .workspace-header .brandrow{padding-bottom:24px!important}
+ .brandrow .wes-header-utilities .wm-save-summary{position:absolute;left:8px;bottom:1px;right:8px;height:24px;gap:4px;justify-content:flex-end}
+ .brandrow .wes-header-utilities .wm-save-summary #storageState{position:static;max-width:calc(100% - 58px)!important;width:auto}
+ .brandrow .wm-save-summary :is(.wm-image-warning,.wm-network){height:24px;min-height:24px;width:24px;min-width:24px}
+ .brandrow .wes-header-utilities{gap:4px}
+ .brandrow .wm-network{min-width:20px;justify-content:center;flex:none}
+}
+
+@media(max-width:679px){.editorbar .wes-editor-views>#visualInsert{width:var(--wes-control-h,34px);padding-inline:0}.editorbar .wes-editor-views>#visualInsert>.wes-tool-label{display:none!important}}
+
+/* Icon-only insertion actions at every editor width, with accessible labels. */
+.editorbar .wes-editor-views > .wm-insert-action{width:var(--wes-control-h,34px)!important;min-width:var(--wes-control-h,34px)!important;max-width:var(--wes-control-h,34px)!important;padding:4px!important;flex:none;gap:0}
+.editorbar .wes-editor-views > .wm-insert-action > :not(.wm-insert-glyph){display:none!important}
+
+/* Gate12: progressive disclosure for local/clipboard import. No parser or transaction changes. */
+#gptDialog{background:var(--wes-surface,#fff);color:var(--wes-text,#222);max-height:calc(100vh - 28px);overflow:hidden}
+#gptDialog[open]{display:flex;flex-direction:column}
+#gptDialog[data-stage=review]{width:min(980px,calc(100vw - 28px));height:auto;max-height:min(740px,calc(100vh - 28px))}
+#gptDialog .gpt-head{padding:10px 16px;flex:none}
+#gptDialog .gpt-head small{display:none}
+#gptDialog .gpt-steps{margin-top:4px}
+#gptDialog .gpt-main{flex:1;min-height:0;overflow:auto;align-content:start;align-items:start;gap:12px;padding:12px 16px 18px}
+#gptDialog[data-stage=review] .gpt-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"status status" "preview settings" "preview source";grid-template-rows:auto auto 1fr}
+#gptDialog[data-stage=review] #gptClipboardStatus{grid-area:status}
+#gptDialog #gptClipboardStatus{margin:0;color:var(--wes-muted,#555);font-size:12px;overflow-wrap:anywhere}
+#gptDialog[data-stage=review] #gptReviewPane:not([hidden]){display:contents}
+#gptDialog #gptPreviewPanel{grid-area:preview;min-width:0;outline:none}
+#gptDialog #gptPreviewPanel>label{font-weight:650;margin-bottom:7px}
+#gptDialog #gptPreview{max-height:min(490px,56vh)!important;background:#fff;color:#222;border:1px solid var(--wes-border,#ccc)!important;border-radius:8px;padding:16px!important;overflow-wrap:anywhere;box-shadow:0 3px 12px #00000008}
+#gptDialog #gptReviewSettings{grid-area:settings;min-width:0;display:grid;align-content:start;gap:9px}
+#gptDialog #gptReviewSettings>label{font-weight:650}
+#gptDialog #gptReviewSettings>input{margin-top:-4px}
+#gptDialog #gptDigestNotice{margin:0;color:var(--wes-muted,#555);font-size:12px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#gptDialog #gptImportOverview{font-size:12px;color:var(--wes-muted,#666);line-height:1.55;overflow-wrap:anywhere}
+#gptDialog #gptImportOverview[data-attention=true]{color:var(--wes-warningText,#84511d);border-inline-start:2px solid currentColor;padding-inline-start:7px}
+#gptDialog[data-stage=review] #gptSourceDetails{grid-area:source;min-width:0;align-self:start}
+#gptDialog :is(#gptSourceDetails,#gptAdvanced,#gptEditFields,#gptDiagnostics){border:1px solid var(--wes-border,#ccd3da);border-radius:8px;background:var(--wes-surface,#fff);min-width:0;padding:9px 11px}
+#gptDialog :is(#gptSourceDetails,#gptAdvanced,#gptEditFields,#gptDiagnostics)>summary{font-size:13px;font-weight:600;cursor:pointer;line-height:1.5}
+#gptDialog :is(#gptSourceDetails,#gptAdvanced,#gptEditFields,#gptDiagnostics)[open]>summary{margin-bottom:8px}
+#gptDialog[data-stage=source] #gptSourceDetails{border:0;padding:0}
+#gptDialog[data-stage=source] #gptSourceSummary{display:none}
+#gptDialog[data-stage=source] #gptDrop{box-sizing:border-box;display:block;width:100%;min-height:156px;padding:16px;margin:6px 0 12px;border-radius:9px}
+#gptDialog[data-stage=review] #gptDrop{min-height:72px;margin:5px 0 10px;padding:7px;font-size:12px}
+#gptDialog #gptAdvanced{margin-top:8px}
+#gptDialog #gptRaw{height:124px;min-height:88px;margin-top:5px;max-width:100%}
+#gptDialog #gptAdvanced :is(label,select,button){margin:4px 0}
+#gptDialog #gptAdvanced .hint{font-size:12px;margin:4px 0}
+#gptDialog #gptEditFields #gptDigest{min-height:64px;height:64px}
+#gptDialog #gptEditFields #gptBody{min-height:150px;height:174px}
+#gptDialog #gptWarnings{font-size:12px;line-height:1.55;max-height:245px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+#gptDialog #gptConversionActions:has(.wm-import-choice[hidden]){display:none}
+#gptDialog #gptConversionActions .wm-import-choice{margin:0;padding:8px 10px}
+#gptDialog #gptConversionActions .wm-muted{font-size:12px}
+#gptDialog #gptMediaPane:not([hidden]){margin:0}
+#gptDialog #gptImageReview{margin:0;font-size:12px}
+#gptDialog .gpt-foot{flex:none;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) auto;gap:6px 12px;align-items:start;position:relative}
+#gptDialog .gpt-foot :is(.gpt-target,.gpt-template){min-width:0}
+#gptDialog .gpt-foot label{font-size:12px;display:block;margin-bottom:3px}
+#gptDialog .gpt-foot select{width:100%;min-width:0;font-size:13px}
+#gptDialog #gptTargetHint{font-size:11px;margin:4px 0 0;overflow-wrap:anywhere}
+#gptDialog #gptReviewLabel{grid-column:1/3;grid-row:2;margin:0;display:flex;align-items:center;gap:6px;min-width:0}
+#gptDialog #gptReview{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#315b80}
+#gptDialog #gptApply{grid-column:3;grid-row:1/3;align-self:center;white-space:normal;min-height:38px;max-width:205px}
+@media(max-width:700px){
+ #gptDialog[data-stage=review]{width:calc(100vw - 18px);height:auto;max-height:min(760px,calc(100vh - 18px))}
+ #gptDialog[data-stage=review] .gpt-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"status" "preview" "settings" "source";grid-template-rows:auto;gap:10px;padding:10px}
+ #gptDialog #gptPreview{max-height:37vh!important;padding:12px!important}
+ #gptDialog .gpt-foot{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:6px;padding:8px 10px}
+ #gptDialog #gptReviewLabel{grid-column:1/-1;grid-row:auto}
+ #gptDialog #gptApply{grid-column:1/-1;grid-row:auto;justify-self:stretch;max-width:none;min-height:36px}
+ #gptDialog .gpt-head{padding:8px 10px}
+ #gptDialog .gpt-head h2{font-size:16px}
+}
+
+/* Gate13: one compact secondary advanced area, independently reveal diagnostics. */
+#gptDialog #gptSourceStack{grid-area:source;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px}
+#gptDialog[data-stage=review] #gptSourceDetails{grid-area:auto}
+#gptDialog[open]{position:fixed;--gpt-top:clamp(10px,4vh,32px);top:var(--gpt-top);bottom:auto;left:0;right:0;margin:0 auto;transform:none;max-height:calc(100vh - var(--gpt-top) - 12px)}
+#gptDialog .gpt-main{flex:0 1 auto}
+#gptDialog :is(#gptSourceDetails,#gptAdvanced,#gptEditFields,#gptDiagnostics)>summary{padding:3px 0;min-height:24px;box-sizing:border-box}
+#gptDialog[data-stage=source] #gptSourceStack{grid-area:auto}
+#gptDialog[data-stage=review] .gpt-main{grid-template-rows:auto auto auto}
+#gptDialog #gptAdvanced{margin:0;padding:7px 10px}
+#gptDialog #gptAdvanced:not([open]){background:transparent}
+#gptDialog #gptAdvanced:not([open])>summary{color:var(--wes-muted,#555);font-weight:550}
+#gptDialog #gptDiagnostics{margin-top:9px;padding:6px 8px;border-color:var(--wes-divider,#ddd)}
+#gptDialog #gptDiagnostics>summary{font-size:12px;color:var(--wes-muted,#555);font-weight:550}
+#gptDialog #gptWarnings{font-size:11.5px;line-height:1.55;max-height:min(190px,28vh);margin:3px 0}
+#gptDialog #gptReviewIssues:not([hidden]){border:1px solid var(--wes-divider,#ddd);border-radius:7px;padding:7px 9px;font-size:12px;line-height:1.55}
+#gptDialog #gptReviewIssues>summary{cursor:pointer;color:var(--wes-warningText,#84511d);font-weight:600}
+#gptDialog #gptIssueList{margin:6px 0 1px;padding-inline-start:18px;max-height:160px;overflow:auto;overflow-wrap:anywhere}
+#gptDialog #gptInlineNotice:not([hidden]){font-size:12px;line-height:1.55}
+#gptDialog :is(summary,button):focus-visible{outline-offset:2px}
+@media(min-width:701px){#gptDialog[data-stage=review] .gpt-main{column-gap:16px;row-gap:9px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-wes-motion=full] #gptDialog :is(#gptAdvanced,#gptDiagnostics,#gptEditFields,#gptReviewIssues)[open]>:not(summary){animation:wesGate13In 135ms ease-out both}
+ html[data-wes-motion=full] #gptDialog :is(button,summary),html[data-wes-motion=full] #wmEditor .wm-layout-tools button{transition:background-color 130ms ease,border-color 130ms ease,color 130ms ease}
+}
+@keyframes wesGate13In{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* Gate14: pin top of modal; inner pane scrolls as optional sections expand. */
+#gptDialog .gpt-main{scrollbar-gutter:stable both-edges}
+#gptDialog[open][data-stage=source]{width:min(740px,calc(100vw - 28px))}
+@media(min-width:701px){#gptDialog[data-stage=review] #gptPreviewPanel{position:sticky;top:0;align-self:start}}
+@media(max-width:700px){#gptDialog[open][data-stage=source]{width:calc(100vw - 18px)}#gptDialog[data-stage=source] #gptDrop{min-height:138px;padding:12px}}
+
+/* Gate14 R1: symmetric classic-scrollbar gutters, with equal base inline insets. */
+#gptDialog[open] .gpt-main{padding-inline:16px}
+@media(max-width:700px){#gptDialog[open] .gpt-main{padding-inline:10px}}
+
+/* Gate21: compact status group and consistently sized adjacent header actions. */
+.brandrow .wes-header-utilities{gap:8px;align-items:center}
+.brandrow .wm-save-summary{gap:2px;min-height:32px;padding:2px 4px 2px 8px;border:1px solid var(--wes-divider,#dee3e9);border-radius:8px;background:var(--wes-surface,#fff)}
+.brandrow .wm-save-summary #storageState{font-size:12px;font-variant-numeric:tabular-nums;margin:0;padding:0;line-height:1.35}
+.brandrow .wm-save-summary :is(.wm-image-warning,.wm-network){width:26px;height:26px;min-width:26px;min-height:26px;border-radius:5px}
+.brandrow .wm-save-summary .wm-image-warning svg{width:17px;height:17px}
+.brandrow .wm-header-actions{gap:4px;align-items:center}
+.brandrow .wm-header-actions #quickHelpTrigger,
+.brandrow .wm-header-actions #wesSettingsButton,
+.brandrow .wm-header-actions #workspaceTools{min-height:32px;height:32px;border-radius:7px;line-height:1;align-items:center;justify-content:center}
+.brandrow .wm-header-actions #quickHelpTrigger,
+.brandrow .wm-header-actions #wesSettingsButton{width:32px;min-width:32px;padding:0}
+.brandrow .wm-header-actions #wesSettingsButton>span{display:none!important}
+.brandrow .wm-header-actions #workspaceTools{padding-inline:8px}
+@media(max-width:1050px){.brandrow .wm-header-actions #workspaceTools{width:32px;min-width:32px;padding:0}}
+@media(max-width:759px){
+ .workspace-header .brandrow{padding-bottom:30px!important}
+ .brandrow .wes-header-utilities .wm-save-summary{left:auto;right:8px;bottom:2px;height:26px;min-height:26px;max-width:calc(100% - 16px);padding:0 3px 0 7px}
+ .brandrow .wm-save-summary #storageState{font-size:11px;max-width:calc(100% - 50px)!important}
+ .brandrow .wm-save-summary :is(.wm-image-warning,.wm-network){width:22px;height:22px;min-width:22px;min-height:22px}
+}
+/* The asset inspector is narrow even at desktop widths. Keep both controls in
+   normal flow and allow wrapping; the QA/Delivery checklist retains its existing layout. */
+#assetTemplateMediaReview li{padding-inline-end:0}
+#assetTemplateMediaReview :is(.wes-media-locate,.wes-media-place){position:static;transform:none;display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:4px 5px 4px 0;vertical-align:middle}
+#assetTemplateMediaReview ol{max-height:17rem}
+
+/* Gate23: metadata copy actions are intentionally subordinate to body delivery. */
+.wes-delivery-metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wes-delivery-metadata button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:normal}
+.wes-context-extra[hidden]{display:none!important}.wes-context-extra{padding-left:6px;border-left:1px solid var(--wes-divider,#dbe2ea);}
+
+/* Gate24: retain a visible target while locally choosing/importing images. */
+.media-picker-target{margin:0;padding:9px 12px;border-radius:var(--wes-radius-control,7px);background:var(--wes-raised,#f4f6f9);color:var(--wes-text,#273d56);font-size:12px;line-height:1.55;overflow-wrap:anywhere;}
+#visualInsertDialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:auto;}
+#visualInsertTarget{margin:0 20px 10px;}
+#visualInsertImportRow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 20px 12px;}
+#visualInsertImportRow button{min-height:34px;flex:none;}
+#visualInsertLimits{margin:0;flex:1 1 190px;font-size:12px;overflow-wrap:anywhere;}
+#visualInsertError{margin:0 20px 10px;padding:8px 10px;border-inline-start:2px solid currentColor;border-radius:6px;background:var(--wes-dangerSurface,#fff1f0);color:var(--wes-dangerText,#9f2429);font-size:12px;overflow-wrap:anywhere;}
+#visualInsertError:empty{display:none;}
+#visualInsertDialog .visual-image-choices{flex:1 1 auto;min-height:90px;max-height:48vh;}
+#visualInsertDialog .visual-image-choices.media-empty{min-height:125px;justify-content:center;margin:0 20px 12px;padding:18px;border:1px dashed var(--wes-border,#c9d7e7);border-radius:8px;background:var(--wes-raised,#f4f6f9);}
+#visualInsertDialog .media-dialog-foot{position:sticky;bottom:0;gap:8px;align-items:center;flex-wrap:wrap;}
+#visualInsertStatus{flex:1 1 160px;margin:0;color:var(--wes-muted,#566579);font-size:12px;line-height:1.45;overflow-wrap:anywhere;}
+#visualInsertDialog .media-tile[aria-pressed=true]{border:2px solid var(--wes-control-edge,#3269ad);padding:4px;background:var(--wes-selected,#e8f0fa);}
+#visualInsertDialog .media-tile[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wes-primarySurface,#285e9a);color:var(--wes-primaryInk,#fff);font-weight:700;}
+#galleryPickerTarget{margin-top:8px;}
+#assetImageDetails[hidden],#mediaSelected[hidden],#assetPlacementCard[hidden]{display:none!important;}
+#assetImageDetails .asset-thumb{margin-block:8px;min-height:70px;}
+#assetImageDetails .asset-thumb img{max-height:230px;max-width:100%;}
+#visualAssets .media-selected{padding:9px 12px;margin-bottom:8px;}
+#visualAssets .media-selected .wes-asset-selection-head{margin:0;}
+@media(max-width:480px){
+ #visualInsertDialog .visual-image-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-inline:12px;}
+ #visualInsertDialog .media-dialog-head,#visualInsertDialog .media-dialog-foot{padding-inline:12px;}
+ #visualInsertTarget,#visualInsertImportRow,#visualInsertDialog .visual-image-choices.media-empty,#visualInsertError{margin-inline:12px;}
+ #visualInsertStatus{flex-basis:100%;}
+}
+#galleryPickerStatus{white-space:normal;flex:1 1 155px;line-height:1.45;overflow-wrap:anywhere;}
+/* Picker chrome follows the app's selected theme, including dark mode. */
+#visualInsertDialog{background:var(--wes-surface,#fff);color:var(--wes-text,#233946);border:1px solid var(--wes-border,#c8d6dd);}
+#visualInsertImportRow{padding:8px 10px;border:1px solid var(--wes-divider,#dee4ed);border-radius:8px;background:var(--wes-raised,#f4f7fa);}
+#visualInsertImport{border-color:var(--wes-control-edge,#8aa7c7);color:var(--wes-accentText,#235ea7);background:var(--wes-hover,#e8f0fa);}
+#visualInsertImport:hover:not(:disabled){background:var(--wes-selected,#dbe8f6);}
+@media(max-width:480px){
+ #galleryPickerActions{justify-content:flex-end;}
+ #galleryPickerStatus{flex-basis:100%;}
+ #visualAssets .media-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+}

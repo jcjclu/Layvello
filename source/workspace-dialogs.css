@@ -1,0 +1,263 @@
+#recipeStructure.wes-workspace-dialog,
+#workspaceRecoveryDialog.wes-workspace-dialog,
+#recipeApplyDialog.wes-workspace-dialog,
+#wesMediaSample.wes-workspace-dialog,
+#batchDraftDialog.wes-workspace-dialog {
+  box-sizing:border-box;
+  width:min(600px,calc(100vw - 24px));
+  max-height:calc(100dvh - 24px);
+  padding:0;
+  border:1px solid var(--wes-border,#cbd5e1);
+  border-radius:14px;
+  background:var(--wes-surface,#fff);
+  color:var(--wes-text,#203248);
+  box-shadow:0 12px 48px #13233844;
+}
+.wes-workspace-dialog::backdrop {background:#16213580;}
+.wes-workspace-dialog [hidden] {display:none!important;}
+.wes-workspace-dialog .workspace-dialog-head {
+  position:sticky;
+  top:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 20px;
+  border-bottom:1px solid var(--wes-divider,#dfe6ee);
+  background:var(--wes-surface,#fff);
+}
+.wes-workspace-dialog .workspace-dialog-head h2 {margin:0;font-size:18px;line-height:1.35;}
+.wes-workspace-dialog .workspace-dialog-head h2:focus {outline:none;}
+.wes-workspace-dialog .workspace-dialog-head .workspace-close {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:36px;
+  height:36px;
+  padding:0;
+  border-color:transparent;
+  border-radius:8px;
+  color:var(--wes-dangerText,#a62622);
+}
+.wes-workspace-dialog .workspace-close:hover {
+  border-color:currentColor;
+  background:var(--wes-dangerSurface,#fff1f0);
+}
+.wes-workspace-dialog .workspace-close svg {display:block;margin:0;}
+.workspace-dialog-body {display:grid;gap:12px;padding:16px 20px 20px;}
+.workspace-task {
+  display:grid;
+  gap:9px;
+  padding:14px;
+  border:1px solid var(--wes-divider,#dfe6ee);
+  border-radius:10px;
+  background:var(--wes-raised,#f8fafc);
+}
+.workspace-task h3 {margin:0;font-size:14px;}
+.wes-workspace-dialog .workspace-help {
+  margin:0;
+  color:var(--wes-muted,#4f6277);
+  font-size:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.workspace-actions {display:flex;flex-wrap:wrap;gap:8px;}
+.workspace-actions > button,.workspace-open-copy {min-height:36px;font-size:13px;}
+#recipeApplyDialog.wes-workspace-dialog {width:min(920px,calc(100vw - 24px));}
+.recipe-apply-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.recipe-apply-comparison .wes-library-preview {min-width:0;margin:0;}
+.recipe-apply-comparison .wes-library-paper {max-height:clamp(170px,42dvh,460px);padding:16px;}
+.wes-recipe-preview-title {margin:0 0 8px;font-size:19px;line-height:1.35;white-space:pre-wrap;}
+.wes-recipe-preview-digest {margin:0 0 14px;color:#516073;line-height:1.6;white-space:pre-wrap;}
+.recipe-apply-media ol {margin:0;padding-inline-start:24px;overflow-wrap:anywhere;}
+.recipe-apply-footer {
+  position:sticky;bottom:0;z-index:1;justify-content:flex-end;
+  padding:12px 20px;border-top:1px solid var(--wes-divider,#dfe6ee);background:var(--wes-surface,#fff);
+}
+@media(max-width:620px){.recipe-apply-comparison {grid-template-columns:minmax(0,1fr);}}
+#workspaceSaveActions,#workspacePickActions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#workspaceSaveActions > button,#workspacePickActions > button {
+  min-width:0;
+  justify-content:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#workspaceSaveActions:has(#workspaceFolderSave[hidden]),
+#workspacePickActions:has(#workspaceFolderOpen[hidden]) {grid-template-columns:minmax(0,1fr);}
+#workspaceFolderConnection:not([hidden]) {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+#workspaceFolderConnectionLabel {min-width:0;}
+#workspaceFolderDisconnect {flex:none;min-height:32px;font-size:12px;}
+#workspaceFolderDisconnect:not(:disabled):is(:hover,:focus-visible) {
+  color:var(--wes-warningText,#814600);
+  background:var(--wes-warningSurface,#fff2dd);
+  border-color:currentColor;
+  outline-color:currentColor;
+}
+#workspaceFolderAuto label {display:flex;align-items:center;gap:8px;min-height:32px;overflow-wrap:anywhere;}
+#workspaceFolderAutoToggle {flex:none;width:16px;height:16px;margin:0;}
+#workspaceFolderAutoToast:not([hidden]) {
+  position:fixed;
+  inset-inline-end:12px;
+  inset-block-end:38px;
+  z-index:9999;
+  width:min(340px,calc(100vw - 24px));
+  box-sizing:border-box;
+  padding:10px;
+  border:1px solid var(--wes-warningText,#814600);
+  border-radius:10px;
+  background:var(--wes-warningSurface,#fff2dd);
+  box-shadow:0 6px 24px #13233844;
+}
+#workspaceFolderAutoToast .workspace-feedback {margin-block-end:8px;}
+.workspace-open-copy {
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  border:1px solid currentColor;
+  border-radius:7px;
+  color:var(--wes-successText,#21613f);
+  font-weight:650;
+  text-decoration:none;
+}
+.wes-workspace-dialog .workspace-primary-action:not(:disabled) {
+  background:var(--wes-selected,#e7f0ff);
+  color:var(--wes-accentText,#194e89);
+  border-color:currentColor;
+  font-weight:650;
+}
+.wes-workspace-dialog .workspace-save-action:not(:disabled) {
+  background:var(--wes-successSurface,#eaf6ed);
+  color:var(--wes-successText,#21613f);
+  border-color:currentColor;
+  font-weight:650;
+}
+.wes-workspace-dialog .workspace-warning-action:not(:disabled),
+.wes-workspace-dialog .workspace-primary-action[data-partial="true"]:not(:disabled) {
+  color:var(--wes-warningText,#814600);
+  background:var(--wes-warningSurface,#fff2dd);
+  border-color:currentColor;
+  font-weight:650;
+}
+.workspace-actions button:not(:disabled):hover,.workspace-open-copy:hover {box-shadow:inset 0 0 0 1px currentColor;}
+.workspace-feedback {
+  margin:0;
+  padding:8px 10px;
+  border-inline-start:3px solid currentColor;
+  border-radius:6px;
+  background:var(--wes-surface,#fff);
+  color:var(--wes-muted,#4f6277);
+  font-size:12px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.workspace-feedback > strong {display:block;font-size:13px;}
+.workspace-feedback > span {display:block;margin-top:3px;font-size:12px;}
+.workspace-feedback[data-tone="success"] {color:var(--wes-successText,#21613f);background:var(--wes-successSurface,#eaf6ed);}
+.workspace-feedback[data-tone="warning"] {color:var(--wes-warningText,#814600);background:var(--wes-warningSurface,#fff2dd);}
+.workspace-feedback[data-tone="danger"] {color:var(--wes-dangerText,#a62622);background:var(--wes-dangerSurface,#fff1f0);}
+#workspaceFolderChoices {min-width:0;margin:3px 0 0;padding:5px;border:1px solid var(--wes-border,#cbd5e1);border-radius:8px;}
+#workspaceFolderLabel {max-width:100%;padding:0 5px;color:var(--wes-muted,#4f6277);font-size:12px;overflow-wrap:anywhere;}
+.workspace-versions {display:grid;gap:4px;max-height:12rem;overflow:auto;}
+.workspace-versions label {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  padding:8px;
+  border:1px solid transparent;
+  border-radius:6px;
+  color:var(--wes-text,#203248);
+  cursor:pointer;
+}
+.workspace-versions input {margin:0;width:16px;height:16px;accent-color:var(--wes-focus,#235ea7);}
+.workspace-versions time {overflow-wrap:anywhere;}
+.workspace-versions label:hover {background:var(--wes-hover,#eef4fb);}
+.workspace-versions label:has(input:checked) {background:var(--wes-selected,#e7f0ff);border-color:var(--wes-focus,#235ea7);}
+.wes-workspace-dialog :is(button,input,summary,a):focus-visible {outline:2px solid var(--wes-focus,#235ea7);outline-offset:2px;}
+.workspace-backup-details summary {cursor:pointer;font-size:12px;font-weight:650;color:var(--wes-muted,#4f6277);}
+.wes-workspace-dialog .workspace-backup-details p {margin-top:5px;}
+#batchDraftDialog .batch-footer {margin:0;padding-top:10px;border-top:1px solid var(--wes-divider,#dfe6ee);}
+#batchDraftDialog .batch-all {margin:0;padding:0 4px;}
+#batchDraftDialog .batch-row:not([data-protected]):has(input:checked) {background:var(--wes-selected,#e7f0ff);}
+#batchDraftDialog .batch-row[data-protected] {opacity:1;color:var(--wes-muted,#4f6277);}
+.workspace-protected {padding:2px 6px;border-radius:4px;background:var(--wes-raised,#f1f5f9);}
+.workspace-empty {padding:8px;}
+#batchDraftDialog #batchDraftDelete:not(:disabled) {
+  background:var(--wes-dangerSurface,#fff1f0);
+  border-color:currentColor;
+  color:var(--wes-dangerText,#a62622);
+  font-weight:650;
+}
+#batchDraftDialog #batchDraftDelete:not(:disabled):hover {box-shadow:inset 0 0 0 1px currentColor;}
+@media(max-width:420px) {
+  .wes-workspace-dialog .workspace-dialog-head {padding:10px 12px;}
+  .workspace-dialog-body {padding:12px;}
+  .workspace-task {padding:10px;}
+}
+
+#recipeCatalog #recipeEditStructure {
+  display:flex;align-items:center;justify-content:center;gap:6px;white-space:normal;
+  background:transparent;color:var(--wes-accentText,#255586);border-color:transparent;
+}
+#recipeCatalog #recipeEditStructure:hover {background:var(--wes-chrome-active);}
+#recipeEditStructure svg {flex:none;}
+#recipeStructure.wes-workspace-dialog {width:min(810px,calc(100vw - 24px));}
+#recipeStructure[open] {display:flex;flex-direction:column;overflow:hidden;}
+#recipeStructure :is(.workspace-dialog-head,.recipe-apply-footer) {flex:none;}
+#recipeStructure .workspace-dialog-body {overflow:auto;min-width:0;grid-template-columns:minmax(0,1fr);}
+#recipeStructure :is(label,input,select) {min-width:0;width:100%;margin:0;}
+#recipeStructure label {display:grid;align-content:start;gap:5px;font-size:12px;line-height:1.45;font-weight:600;}
+#recipeStructure :is(input:not([type=checkbox]),select,button) {min-height:36px;font-size:13px;}
+#recipeStructure button {white-space:normal;overflow-wrap:anywhere;}
+.structure-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--wes-chrome-raised);border-radius:10px;}
+.structure-switch button[aria-pressed=false] {background:transparent;border-color:transparent;}
+.structure-switch button[aria-pressed=true] {background:var(--wes-surface,#fff);color:var(--wes-accentText,#255586);border-color:var(--wes-chrome-line);font-weight:650;}
+.structure-rows {display:grid;gap:8px;}
+.structure-row {
+  display:grid;grid-template-columns:minmax(0,1fr) 120px auto;align-items:end;gap:10px;
+  padding:12px;border:1px solid var(--wes-chrome-line);background:var(--wes-raised,#f8fafc);border-radius:10px;
+}
+.structure-row:has(.structure-required) {grid-template-columns:minmax(0,1fr) 105px minmax(0,1.15fr) auto auto;}
+.structure-actions {display:flex;gap:4px;}
+#recipeStructure .structure-actions button {display:grid;place-items:center;flex:none;width:36px;padding:0;}
+#recipeStructure .structure-remove {color:var(--wes-dangerText,#9b271f);}
+#recipeStructure .structure-remove:hover {background:var(--wes-dangerSurface,#feece9);border-color:currentColor;}
+#recipeStructure .structure-required {display:flex;align-items:center;min-height:36px;cursor:pointer;}
+#recipeStructure input[type=checkbox] {width:15px;height:15px;accent-color:var(--wes-chrome-focus);}
+#recipeStructure #structureAdd {border-style:dashed;color:var(--wes-accentText,#255586);}
+#recipeStructure #structureSave {color:var(--wes-surface,#fff);background:var(--wes-accentText,#255586);border-color:transparent;}
+#recipeStructure #structureSave:hover {box-shadow:inset 0 0 0 2px var(--wes-chrome-focus);}
+.structure-error {align-self:center;flex:1 1 190px;font-size:13px;color:var(--wes-dangerText,#9b271f);}
+.structure-error:empty {display:none;}
+@media(max-width:740px) {
+  #recipeStructure .workspace-dialog-body {padding:12px;}
+  #recipeStructure .structure-row {grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px;}
+  .structure-row label:first-child,.structure-row label:nth-child(3) {grid-column:1/-1;}
+  #recipeStructure .structure-row:has(.structure-required) label:nth-child(2) {grid-row:2;grid-column:1;}
+  .structure-actions {justify-content:flex-end;grid-column:2;}
+  .structure-row .structure-required {grid-row:2;grid-column:2;}
+  #recipeStructure .recipe-apply-footer {padding:10px;}
+}
+@media(max-width:380px) {
+  #recipeStructure .structure-row {grid-template-columns:minmax(0,1fr);}
+  #recipeStructure .structure-row > * {grid-column:1;grid-row:auto;}
+}
+
+/* Gate22: use the existing structure editor for sanitized article capture. */
+#recipeCatalog #recipeCapture{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:normal;}
+#recipeCapture svg{flex:none}
+#recipeCaptureNotice{margin:0;padding:8px 10px;border:1px solid var(--wes-divider);border-radius:8px;background:var(--wes-raised);color:var(--wes-muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+
+.workspace-backup-contents{display:grid;gap:4px;margin:10px 0;line-height:1.5;font-size:12px;}
+.workspace-backup-contents dt{font-weight:650;color:var(--wes-ink,var(--wes-muted));}
+.workspace-backup-contents dd{margin:0 0 6px;color:var(--wes-muted,#4f6277);overflow-wrap:anywhere;}

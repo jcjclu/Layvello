@@ -1,0 +1,307 @@
+/* Shared application controls only. Never change the article, the design canvas or user swatches. */
+html[data-wes-editor-style=classic] {
+  --wes-primarySurface:var(--wes-accentText,#255586);
+  --wes-primaryInk:var(--wes-surface,#fff);
+}
+html {
+  --wes-primaryHover:color-mix(in srgb,var(--wes-primarySurface) 78%,var(--wes-text,#182b43));
+  --wes-control-hover:var(--wes-hover,#e8f0fa);
+  --wes-control-edge:var(--wes-accentText,#255586);
+}
+#rightBlock .paragraph-actions {
+  box-sizing:border-box;padding:0;overflow:visible;
+  background:var(--wes-chrome-surface);border:1px solid var(--wes-chrome-line);
+  border-radius:9px;
+}
+#rightBlock .paragraph-actions > summary {
+  display:flex;align-items:center;gap:7px;min-height:38px;line-height:1.35;
+  padding:6px 10px;margin:0;list-style:none;cursor:pointer;border-radius:8px;
+  color:var(--wes-chrome-text);font-size:13px;font-weight:600;
+}
+#rightBlock .paragraph-actions > summary::before {content:none;}
+#rightBlock .paragraph-actions[open] > summary {background:var(--wes-chrome-raised);border-radius:8px 8px 0 0;}
+#rightBlock .paragraph-actions .wes-paragraph-grid {
+  display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+  padding:10px;margin:0;border:0;min-width:0;
+}
+#rightBlock .wes-paragraph-grid .wes-paragraph-divider-actions {grid-column:1/-1;gap:7px;}
+#rightBlock .wes-paragraph-grid button {
+  display:flex;align-items:center;justify-content:flex-start;gap:6px;
+  margin:0;padding:6px 7px;min-width:0;max-width:none;min-height:38px;height:auto;width:100%;
+  border-radius:6px;border:1px solid var(--wes-border,#c7d2df);
+  background:var(--wes-chrome-surface);color:var(--wes-chrome-text);
+  font-size:12px;line-height:1.32;white-space:normal;overflow-wrap:anywhere;text-align:start;
+}
+#rightBlock .wes-paragraph-grid .wes-tool-label {display:block;min-width:0;}
+#rightBlock .wes-paragraph-grid button > svg {width:18px;height:18px;flex:none;}
+#rightBlock .wes-paragraph-grid .wes-paragraph-divider-actions svg {width:22px;height:22px;margin-inline:-2px;flex:0 0 22px;}
+@media (pointer:coarse) {
+  #rightBlock .wes-paragraph-grid button {min-height:44px;}
+}
+
+/* One primary action pair for import, templates, image management and delivery. */
+html :is(button.primary,#leftVersions #saveVersion,#wesDeliveryCenter .wes-delivery-primary,
+  #galleryPicker #galleryInsert,#imageSaveDialog .primary,#imageQuickStudio .image-quick-footer .primary,
+  #importDraft,#qaCopy,#gptApply,#gptErrorOK,#vcExportLibrary,.visual-image-choices .media-empty-action,
+  .paint-btn[aria-pressed=true]):not(.wes-destructive,.visual-danger,#qaSkipProceed,#copy,#saveDraft,#gptImport) {
+  background:var(--wes-primarySurface)!important;color:var(--wes-primaryInk)!important;
+  border-color:var(--wes-primarySurface)!important;
+}
+html :is(button.primary,#leftVersions #saveVersion,#wesDeliveryCenter .wes-delivery-primary,
+  #galleryPicker #galleryInsert,#imageSaveDialog .primary,#imageQuickStudio .image-quick-footer .primary,
+  #importDraft,#qaCopy,#gptApply,#gptErrorOK,#vcExportLibrary,.visual-image-choices .media-empty-action,
+  .paint-btn[aria-pressed=true]):not(.wes-destructive,.visual-danger,#qaSkipProceed,#copy,#saveDraft,#gptImport):enabled:is(:hover,:focus-visible) {
+  background:var(--wes-primaryHover)!important;border-color:var(--wes-primaryHover)!important;
+  box-shadow:none;
+}
+#galleryPicker .gallery-pick-order {background:var(--wes-primarySurface);color:var(--wes-primaryInk);}
+:is(#qaDialog,#galleryPicker,.batch-card,.wes-settings,#imageQuickStudio) :is(input[type=checkbox],input[type=radio],progress) {accent-color:var(--wes-control-edge);}
+:where(.image-quick-tabs,.batch-card,.output-settings) button[aria-pressed=true],#gptDrop[data-drag=true] {border-color:var(--wes-control-edge);}
+#saveCustomTemplate:not(:disabled) {
+  color:var(--wes-text);
+  background:var(--wes-surface);border-color:var(--wes-border);
+}
+#wesDeliveryCenter .wes-delivery-card:not(.wes-delivery-primary):enabled:is(:hover,:focus-visible),
+#wesDeliveryCenter .wes-delivery-qa:is(:hover,:focus-visible),
+#rightBlock .wes-paragraph-grid button:enabled:is(:hover,:focus-visible),
+.wes-media-review .wes-media-locate:is(:hover,:focus-visible) {
+  background:var(--wes-control-hover);color:var(--wes-control-edge);border-color:currentColor;
+}
+:is(#historyMenu,#moreMenu,#articleMeta,#wesPreviewMore,.wes-draft-actions) > summary,
+:is(#wesDeliveryCenter,#rightBlock,.wes-media-review,.wes-resource-tools) summary {cursor:pointer;}
+/* No layout change, including borderless summary controls. Preserve danger and save feedback. */
+:is(.workspace-header,.editorbar,#rail,.wes-edge) :is(button:enabled,summary):not(.primary,.wes-caution,.wes-destructive,.wes-lock-attention,#saveDraft,#copy,#gptImport,#saveVersion,#lock[data-locked=true]):is(:hover,:focus-visible),
+:is(#historyMenu,#moreMenu,#articleMeta,#wesPreviewMore,.wes-draft-actions)[open] > summary,
+#rightBlock .paragraph-actions > summary:is(:hover,:focus-visible),
+:is(.wes-media-review,#wesPostContents,.wes-resource-tools,.wes-draft-actions) summary:is(:hover,:focus-visible) {
+  background:var(--wes-control-hover);color:var(--wes-control-edge);border-color:var(--wes-control-edge);
+  box-shadow:none;
+}
+#jointPreview[aria-pressed=true]:is(:hover,:focus-visible) {
+  --wes-control-hover:color-mix(in srgb,var(--wes-hover,#e8f0fa) 84%,var(--wes-control-edge));
+}
+.workspace-header #historyMenu > summary:is(:hover,:focus-visible),.workspace-header #historyMenu[open] > summary {
+  background:var(--wes-control-hover);color:var(--wes-control-edge);border-color:var(--wes-control-edge);
+}
+.wes-media-review li {position:relative;padding-block:8px;}
+.wes-media-review li:has(.wes-media-locate) {padding-inline-end:82px;}
+.wes-media-review .wes-media-locate {
+  position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);
+  min-height:32px;min-width:58px;max-width:76px;padding:4px 7px;
+  background:var(--wes-chrome-surface);color:var(--wes-control-edge);border:1px solid var(--wes-chrome-line);
+  font-size:12px;border-radius:6px;
+}
+.wes-media-review li + li {border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);}
+.wes-media-review .wes-media-locate:focus-visible {outline-offset:-3px;}
+@media(max-width:410px) {
+  .wes-media-review li:has(.wes-media-locate) {padding-inline-end:0;}
+  .wes-media-review .wes-media-locate {position:static;transform:none;margin-top:3px;min-height:36px;}
+}
+
+/* These are transient editor outlines. The paper and the article keep their own colors. */
+#rightside .inspector-tabs button[aria-pressed=true] {border-bottom-color:var(--wes-control-edge);box-shadow:none;}
+.visual #preview {--wes-paper-edge:var(--wes-control-edge);}
+html[data-wes-theme=dark] .visual #preview {--wes-paper-edge:color-mix(in srgb,var(--wes-control-edge) 58%,#152636);}
+.visual #preview > .selected,.visual #preview > *:hover,#preview [data-wes-line].selected,
+#preview [data-wes-gallery] [data-gallery-card]:is([aria-pressed=true],:focus-visible) {
+  outline-color:var(--wes-paper-edge,var(--wes-control-edge));
+}
+.multi-selecting #preview [data-visual-line].multi-target {
+  outline-color:var(--wes-paper-edge,var(--wes-control-edge))!important;
+  box-shadow:inset 3px 0 var(--wes-paper-edge,var(--wes-control-edge));
+}
+.multi-selecting #blocks .multi-target {box-shadow:inset 3px 0 var(--wes-control-edge);}
+.visual-drop-before {box-shadow:0 -3px 0 var(--wes-control-edge)!important;}
+.visual-drop-after {box-shadow:0 3px 0 var(--wes-control-edge)!important;}
+#workspace .resize-handle:is(:hover,:focus-visible)::after {background:var(--wes-control-edge);}
+:is(#styleBlock,#styleGlobal) .style-toggle-field input[type=checkbox],
+#qaDialog #qaMeter,#qaDialog .qa-check input {accent-color:var(--wes-control-edge);}
+:is(#styleBlock,#styleGlobal) .style-toggle-field:has(input:checked),
+#inlineToolbar .inline-controls button:is([aria-pressed=true],[aria-pressed=mixed]),
+#floatingFormat button[aria-pressed=true],.source-scroll #boldMark[aria-pressed=true],
+#visualInsertDialog .media-tile:is([aria-pressed=true],:hover,:focus-visible),
+.placement-card #placementSummary[data-placed=true],.placement-card .placement-pick,
+.placement-dialog footer button,.brand-swatches .swatch[aria-pressed=true],
+html #gptDrop:is(:hover,[data-drag=true],:focus-visible) {
+  border-color:var(--wes-control-edge);outline-color:var(--wes-control-edge);
+}
+html #gptDrop {border-color:var(--wes-border);}
+.gallery-add-card {color:var(--wes-control-edge);background:var(--wes-chrome-surface);border-color:currentColor;}
+.gallery-add-card:is(:hover,:focus-visible) {color:var(--wes-control-edge);background:var(--wes-control-hover);}
+
+/* Center the shared close glyph without changing existing dialog button sizes. */
+:is(dialog,#galleryInspector) button:has(> svg[data-wes-icon="close"]) {
+  display:inline-grid;
+  place-items:center;
+  box-sizing:border-box;
+  padding:0;
+  gap:0;
+  line-height:1;
+  flex-shrink:0;
+}
+:is(dialog,#galleryInspector) button > svg[data-wes-icon="close"] {
+  display:block;
+  margin:0;
+}
+:is(dialog,#galleryInspector) button:has(> svg[data-wes-icon="close"]):enabled:is(:hover,:focus-visible) {
+  color:var(--wes-dangerText,#a62622);
+  background:var(--wes-dangerSurface,#fff1f0);
+  border-color:currentColor;
+}
+:is(dialog,#galleryInspector) button:has(> svg[data-wes-icon="close"]):focus-visible {
+  outline:2px solid var(--wes-chrome-focus);
+  outline-offset:2px;
+}
+#gptErrorClose {width:36px;height:36px;padding:0;}
+
+/* Use native checkboxes with the workspace theme, including the import form. */
+html input:is([type=checkbox],[type=radio]) {accent-color:var(--wes-control-edge);}
+#qaDialog :is(#qaChecklist,#qaPostChecklist) {gap:3px;}
+#qaDialog .qa-check {
+  align-items:flex-start;
+  gap:6px;
+  min-height:28px;
+  padding:4px 6px;
+  line-height:1.45;
+}
+#qaDialog .qa-check input {margin:2px 0 0;}
+#qaDialog .qa-check:focus-within {border-color:var(--wes-control-edge);}
+@media (pointer:coarse) {
+  #qaDialog .qa-check {min-height:40px;padding-block:9px;}
+}
+#recipeMediaHint {margin:0 0 4px;color:var(--wes-chrome-muted);font-size:12px;line-height:1.45;}
+
+#quickHelpPanel :is(#quickHelpDemo,#wesTourReplay) {
+  display:block;width:100%;margin-top:7px;min-height:36px;text-align:start;padding-inline:10px;
+}
+#quickHelpPanel :is(#quickHelpDemo,#wesTourReplay):is(:hover,:focus-visible) {
+  background:var(--wes-control-hover);color:var(--wes-control-edge);border-color:currentColor;
+}
+#wesMediaSample.wes-workspace-dialog {width:min(440px,calc(100% - 24px));}
+#wesMediaSampleCover {display:block;width:100%;max-height:160px;object-fit:cover;border-radius:7px;}
+#wesMediaSample p {margin:0;}
+#wesMediaSampleStatus {color:var(--wes-chrome-muted);font-size:12px;}
+#wesMediaSampleOpen {
+  justify-self:start;
+  background:var(--wes-primarySurface);
+  border-color:var(--wes-primarySurface);
+  color:var(--wes-primaryInk);
+}
+#wesMediaSampleOpen:is(:hover,:focus-visible) {
+  background:var(--wes-primaryHover);
+  border-color:var(--wes-primaryHover);
+}
+#wesMediaSampleOpen:focus-visible {outline:2px solid var(--wes-chrome-focus);outline-offset:2px;}
+#wesDeliveryTitle {display:flex;align-items:center;gap:8px;}
+.wes-delivery-glyph {flex:none;overflow:visible;}
+.wes-delivery-arrow {opacity:0;}
+
+#wesDeliveryFallback > summary,#qaImageHandoff > summary {cursor:pointer;font-weight:650;}
+#wesDeliveryFallback[open] > summary,#qaImageHandoff[open] > summary {margin-bottom:8px;}
+.wes-delivery-fallback-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:8px;}
+.wes-delivery-fallback-actions > * {min-width:0;white-space:normal;}
+.wes-delivery-fallback-actions .wes-delivery-card {grid-column:1/-1;}
+#wesDeliveryChecklist:not(:empty) {margin-top:8px;}
+#gptMediaPane:not([hidden]) {
+  gap:8px;
+  padding:12px;
+}
+#gptMediaHeading {margin:0;font-size:13px;font-weight:650;}
+#gptMediaPane .hint {color:var(--wes-chrome-muted);line-height:1.5;}
+.gpt-media-actions {display:flex;flex-wrap:wrap;gap:6px;}
+.gpt-media-actions button {max-width:100%;min-height:34px;white-space:normal;}
+#gptMediaAuto {margin-inline:0;}
+#gptMediaResults:empty {display:none;}
+#gptMediaResults .docx-media-row {justify-content:space-between;padding:8px 0 0;}
+#gptMediaResults .docx-media-row + .docx-media-row {margin-top:8px;}
+.gpt-media-file {display:grid;gap:2px;min-width:0;}
+.gpt-media-file small {color:var(--wes-chrome-muted);}
+.docx-media-row button {flex:none;min-height:32px;}
+
+#gptImageReview {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  flex:0 0 100%;
+  box-sizing:border-box;
+  margin:0;
+  padding:8px 10px;
+  background:var(--wes-warningSurface,#fff2dc);
+  color:var(--wes-warningText,#743d0b);
+  border:1px solid currentColor;
+  border-inline-start-width:3px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+.gpt-image-warning-icon {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:16px;
+  height:16px;
+  margin-top:1px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-size:11px;
+  font-weight:700;
+}
+#gptImageReview ul {margin:3px 0 0;padding-inline-start:16px;}
+#gptImageReview li + li {margin-top:2px;}
+
+#wesTourCard[data-workflow-overview] {width:min(440px,calc(100vw - 16px));}
+#wesTourCard[data-workflow-overview] #wesTourClose {position:absolute;top:12px;right:12px;inset-block-start:12px;inset-inline-end:12px;}
+#wesTourCard[data-workflow-overview] h2 {padding-inline-end:38px;}
+#wesTourCard :is(.wes-tour-controls,.wes-workflow-stages,#wesWorkflowActions)[hidden] {display:none;}
+#wesTourClose {margin-inline-start:auto;}
+.wes-workflow-stages {display:grid;gap:6px;}
+#wesTourCard .wes-workflow-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:2px 8px;
+  min-height:46px;
+  padding:7px 10px;
+  text-align:start;
+  white-space:normal;
+}
+.wes-workflow-stage > strong {grid-area:1 / 1;}
+.wes-workflow-stage > span {grid-area:2 / 1;font-size:12px;line-height:1.45;color:var(--wes-chrome-muted);}
+.wes-workflow-stage > svg {grid-area:1 / 2 / span 2;align-self:center;}
+#wesTourCard .wes-workflow-stage:is(:hover,:focus-visible) {
+  background:var(--wes-control-hover);
+  border-color:var(--wes-control-edge);
+}
+#wesTourCard .wes-tour-controls:not([hidden]),
+#wesWorkflowActions:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:12px;
+}
+#wesTourCard .wes-tour-controls > button:not([hidden]),
+#wesWorkflowActions > button:not([hidden]) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  box-sizing:border-box;
+  margin:0;
+  padding:8px 6px;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#wesTourCard .wes-tour-controls [hidden]{display:none}
+#wesTourCard .wes-tour-controls > button:nth-child(n+3):not([hidden]) {
+  min-height:36px;
+  font-size:13px;
+}
+#wesTourCard .wes-tour-controls > #wesWorkflowOverview.only-action {grid-column:1/-1}
+@media (pointer:coarse) {
+  #wesTourCard .wes-tour-controls > button:not([hidden]),
+  #wesTourCard .wes-tour-controls > button:nth-child(n+3):not([hidden]),
+  #wesWorkflowActions > button:not([hidden]) {min-height:44px}
+}

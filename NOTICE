@@ -1,0 +1,76 @@
+Layvello 1.0.0 | 2026-12-21
+Copyright 2026 Jiaxi LU (Jc). Original software, documentation and
+fictional examples are licensed under Apache License 2.0. See LICENSE.
+
+Brand record
+Layvello is the subject of French word mark application no. 5335064,
+filed with INPI on 21 December 2026, class 9. Application pending at
+release preparation. Consult https://data.inpi.fr/ using that number.
+No registration is claimed. This filing concerns the name only.
+The folded-page logo is separate artwork. No logo filing is claimed.
+Section 6 of the Apache License governs trademark use. No endorsement
+or permission to market modified products under this brand is implied.
+The distributed icon files can be identified by their SHA-256 values.
+f7703d3682f884e4900b980492ea15caebbd55f9f37b526214251cced8130ba3  source/brand/wes-folded-page-16.png
+fea467aac32a536cfb67330a856ab28c337bef720c638bf194ab929eca278b7e  source/brand/wes-folded-page-32.png
+
+Layvello is independent of Tencent. WeChat is mentioned for compatibility.
+
+Seasonal dates
+Generated offline using Node.js 24.24.0 and ICU Chinese calendar dates
+in Asia/Shanghai for 2025 to 2100. The dates 6 February 2027 and
+3 February 2030 were checked against Hong Kong Observatory publications.
+https://my.weather.gov.hk/en/gts/astron2027/files/HKO_almanac_2027.pdf
+https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2030e.pdf
+No almanac, source table or service is bundled.
+
+Layvello — Editorial Studio
+Independent project by Jc.
+
+This product includes an adapted SunMoon icon from the Lucide project
+(https://lucide.dev/license). The relative path segment was converted to
+absolute coordinates for the single path used by Layvello.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Lucide and Feather icon paths, including adapted icons
+https://lucide.dev/license
+The ISC notice above applies to Lucide contributions. Feather-derived
+material carries the following notice.
+
+MIT License
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The author signature uses outlined Jc lettering attributed to Caveat Bold in the source. No font software is distributed. https://github.com/googlefonts/caveat

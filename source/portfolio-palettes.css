@@ -1,0 +1,61 @@
+/* Portfolio 2027 r22 color tokens only; SHA256 d52814c3dced99a78b7396c87c9351d536f75bc255750392d1e5d68446b5473d.
+   WES semantic surface/edge tokens adapted locally; no seasonal code, artwork, dates or assets. */
+html[data-wes-palette="forest"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="forest"] {
+  --wes-canvas:#eff6f0;--wes-surface:#fcfdfc;--wes-raised:#f7fbf8;--wes-hover:#d0dfd7;--wes-selected:#dbe7df;--wes-divider:#c4d6cd;--wes-border:#a6bfb4;--wes-text:#171717;--wes-muted:#525252;--wes-accentText:#235d4a;--wes-focus:#235d4a;
+  --tile-hover:#d0dfd7;
+}
+html[data-wes-palette="forest-night"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="forest-night"] {
+  --wes-canvas:#111f1c;--wes-surface:#1d2a27;--wes-raised:#23332e;--wes-hover:#253b34;--wes-selected:#2c443c;--wes-divider:#2e463e;--wes-border:#426256;--wes-text:#f5f5f5;--wes-muted:#c4c4c4;--wes-accentText:#99d9bc;--wes-focus:#99d9bc;
+  --tile-hover:#253b34;
+}
+html[data-wes-palette="clay"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="clay"] {
+  --wes-canvas:#fbf3eb;--wes-surface:#fefdfb;--wes-raised:#fdfaf5;--wes-hover:#ead8ce;--wes-selected:#f0e1d8;--wes-divider:#e4cdc3;--wes-border:#d3b3a6;--wes-text:#171717;--wes-muted:#525252;--wes-accentText:#8c402b;--wes-focus:#8c402b;
+  --tile-hover:#ead8ce;
+}
+html[data-wes-palette="clay-night"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="clay-night"] {
+  --wes-canvas:#241a17;--wes-surface:#2f2523;--wes-raised:#392c29;--wes-hover:#44312b;--wes-selected:#4e3931;--wes-divider:#503a33;--wes-border:#705147;--wes-text:#f5f5f5;--wes-muted:#c4c4c4;--wes-accentText:#f6b49b;--wes-focus:#f6b49b;
+  --tile-hover:#44312b;
+}
+html[data-wes-palette="noel"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="noel"] {
+  --wes-canvas:#fff9ee;--wes-surface:#fffdf8;--wes-raised:#fcf7ef;--wes-hover:#eddace;--wes-selected:#f4eadb;--wes-divider:#d8dac9;--wes-border:#cfbcb2;--wes-text:#153e33;--wes-muted:#425d53;--wes-accentText:#a02137;--wes-focus:#a02137;
+  --tile-hover:#eddace;
+}
+html[data-wes-palette="noel-night"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="noel-night"] {
+  --wes-canvas:#102822;--wes-surface:#19332c;--wes-raised:#1d372f;--wes-hover:#374b3c;--wes-selected:#263f36;--wes-divider:#39554c;--wes-border:#596955;--wes-text:#fff7e7;--wes-muted:#c5d6cd;--wes-accentText:#ffcf86;--wes-focus:#f37885;
+  --tile-hover:#374b3c;
+}
+html[data-wes-palette="lunar"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="lunar"] {
+  --wes-canvas:#fcf7ed;--wes-surface:#fffdf7;--wes-raised:#fcf7ed;--wes-hover:#edd9c9;--wes-selected:#f4e8d7;--wes-divider:#ded1be;--wes-border:#d4b7a6;--wes-text:#392b27;--wes-muted:#65524b;--wes-accentText:#9e3029;--wes-focus:#ad3b2e;
+  --tile-hover:#edd9c9;
+}
+html[data-wes-palette="lunar-night"]:not([data-wes-editor-style="focus"]),.wes-palette-grid button[data-theme="lunar-night"] {
+  --wes-canvas:#241b1b;--wes-surface:#2f2222;--wes-raised:#342625;--wes-hover:#4e3a32;--wes-selected:#402e2b;--wes-divider:#59433c;--wes-border:#715747;--wes-text:#fff1dd;--wes-muted:#d6c3b9;--wes-accentText:#efc282;--wes-focus:#f2c78c;
+  --tile-hover:#4e3a32;
+}
+html[data-wes-palette="forest"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="forest-night"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="clay"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="clay-night"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="noel"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="noel-night"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="lunar"]:not([data-wes-editor-style="focus"]),
+html[data-wes-palette="lunar-night"]:not([data-wes-editor-style="focus"]) {
+  --surface:var(--wes-surface);--canvas:var(--wes-canvas);--border:var(--wes-divider);
+  --muted:var(--wes-muted);--active:var(--wes-selected);--ink:var(--wes-text);
+}
+#wesSettings .wes-extra-palettes {margin-top:12px;padding:0 10px;}
+#wesSettings .wes-extra-palettes[open] {padding-bottom:10px;}
+#wesSettings .wes-extra-palettes .wes-palette-grid {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px;}
+#wesSettings .wes-extra-palettes button {min-height:60px;}
+@media(max-width:360px){#wesSettings .wes-extra-palettes .wes-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px){.wes-motion-choices{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* Motion remains accessible before the optional extra palette group. */
+#wesSettings #wesMotionOptions {margin-bottom:12px;}
+#wesSettings #wesExtraPalettes {margin:0;}
+/* Skip interpolating chrome foregrounds across light/dark palette swaps. */
+html[data-wes-palette-changing=true] body [data-wes-ui-role],
+html[data-wes-palette-changing=true] #wesSettings .wes-theme-options button {transition:none!important;}
+/* Physical fallback for older engines that ignore the existing inset shorthand. */
+#wesSettings .wes-palette-grid .wes-theme-tick {top:10px;right:9px;bottom:auto;left:auto;}
+@media(max-width:700px){#wesSettings .wes-palette-grid .wes-theme-tick {top:9px;right:6px;}}

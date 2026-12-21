@@ -1,0 +1,57 @@
+/* Reduce chrome motion while leaving article content and author media intact. */
+.wes-action-complete {background:var(--wes-successSurface,#e8f6ef)!important;color:var(--wes-successText,#17633c)!important;}
+:is(.wes-action-glyph,.wes-action-complete > svg) {transform-origin:center;}
+.wes-action-glyph {vertical-align:middle;margin-inline-end:4px;}
+#wesActionFeedback:not(:empty) {
+  position:fixed;inset-block-end:38px;inset-inline-end:16px;z-index:1001;max-width:calc(100vw - 32px);
+  padding:7px 12px;border:1px solid currentColor;border-radius:8px;pointer-events:none;
+  color:var(--wes-successText,#17633c);background:var(--wes-successSurface,#e8f6ef);font-size:13px;
+}
+html[data-wes-motion="reduce"] :is(
+  dialog,.visual-context,.wes-color-popover,.moremenu > .menu,
+  #leftDrafts,#leftOutline,#leftTemplates,#leftVersions,#rightBlock,#rightGlobal,
+  #rightQA,#visualAssets,#rightText,#wholeText,#leftside,#rightside,
+  #storageState,.image-quick-body,#recipeExtraActions > button,.wes-kit-content
+) {
+  animation:none!important;
+}
+
+html[data-wes-motion="reduce"] :is(
+  .workspace-header button,.visual-actions button,.edit-switch button,
+  #rightside button,#leftside button,.wes-color-popover button,.visual-context button,
+  #visualPaint svg,.wes-edge button,.media-tile,#imageLeaveDiscard,
+  .editorbar :is(button,summary),.image-quick-tabs button,
+  .wes-delivery-center :is(button,summary),.wes-resource-tools :is(button,summary),
+  #rail button,.wes-settings-nav button,.wes-theme-options button,.mobile-preview button,
+  .wes-scroll-progress,.progress-fill,.wes-gallery-scroll-hint,
+  #leftside,#rightside,.wes-sidebar-scrim,
+  .wes-shared-disclosure > svg,.inline-more > summary > svg,#componentManagement > summary > svg
+) {
+  transition:none!important;
+}
+
+.wes-motion-options {
+  min-width:0;
+  margin:12px 0 0;
+  padding:0;
+  border:0;
+}
+.wes-motion-options legend {padding:0;font-weight:650;}
+.wes-motion-options .wes-motion-choice {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin:6px 0;
+  padding:7px 9px;
+  border:1px solid var(--wes-divider,#dee3e9);
+  border-radius:6px;
+  color:var(--wes-text,#203248);
+  cursor:pointer;
+}
+.wes-motion-options input {width:auto;flex:none;margin:0;}
+.wes-motion-options .wes-motion-choice:has(input:checked) {
+  background:var(--wes-selected,#e7eef7);
+  border-color:var(--wes-focus,#285e9a);
+}
+.wes-motion-options :is(p,small) {margin:6px 0 0;}
+
