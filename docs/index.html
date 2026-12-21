@@ -99,13 +99,294 @@ body:not(.pointer) footer a:focus,body:not(.pointer) .secondary:focus,body:not(.
 .release,.start{font-size:14px;line-height:1.55;color:var(--soft)}.release{margin:5px 0 6px;font-variant-numeric:tabular-nums}.release a{color:var(--gold);padding:5px 0}.release a:hover{text-decoration:underline}.start{max-width:45ch;text-wrap:pretty}.actions #appZip .dir{margin-left:9px}.actions #play span:last-child{margin:0}.bottom .latest{background:transparent;color:var(--pine);padding:10px 0;text-decoration:underline;text-underline-offset:4px}.bottom .latest:hover{color:var(--bg)}.actions #play{justify-content:center}
 @media(min-width:761px) and (max-width:980px){.actions>a{padding:10px 8px;font-size:13px;margin-right:6px}}
 @media(max-width:560px){.release,.start{font-size:13px}.actions>a{min-height:46px}.actions{gap:8px}.release{margin-top:12px}.actions #appZip .dir{margin-left:5px}}
+/* Layvello · interaction and native focus */
+:root{--quick:160ms;--travel:260ms;--ring:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+html{scroll-behavior:smooth}
+body{overflow-wrap:anywhere}
+.mast{transition:box-shadow var(--travel) var(--ease)}
+.mast.lift{box-shadow:0 7px 22px #04181238}
+button,a,summary,.actions>a,.tools button,.steps button,#choices button,.rail .round,#download,footer a,#close,#up{
+ transition:background-color var(--quick),color var(--quick),border-color var(--quick),box-shadow var(--travel),transform var(--quick) var(--ease),opacity var(--quick),visibility var(--quick);
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+nav>a:after{transform-origin:left}
+#globe .world:before{transition:transform .32s var(--ease)}
+#globe[aria-expanded=true] .world:before{transform:scaleX(.55)}
+#choices{max-width:calc(100vw - 32px);max-height:calc(100vh - var(--bar) - 24px);overflow:auto}
+#choices button[aria-pressed=true]{color:var(--gold)}
+.release{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:2px 0}
+.release a,.release span{display:inline-flex;align-items:center;min-height:44px}
+.release span{margin:0 10px}
+.release a,.bottom .latest{text-decoration:none;position:relative}
+.release a:after,.latest:after{content:'';position:absolute;bottom:8px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(.21);transform-origin:left;transition:transform .24s var(--ease)}
+.release a:hover{text-decoration:none}
+.latest .dir{margin-left:7px}
+.start{max-width:48ch;line-height:1.6}
+.start b{color:var(--fg);font-weight:500;white-space:nowrap}
+.actions{gap:10px}
+.actions>a{margin:0}
+.actions .secondary .triangle{transition:transform .2s var(--ease)}
+.intro h1 em{display:block}
+.intro,.columns>div,.row>*{min-width:0}
+.bottom .builtin{margin-bottom:8px}
+details{margin-top:8px}
+summary{display:flex;align-items:center;min-height:46px;color:var(--pine);cursor:pointer;list-style:none;font-weight:600;line-height:1.4;padding:8px 0;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(-45deg);margin:0 14px 0 2px;transition:transform .2s var(--ease);flex:none}
+details[open] summary:before{transform:rotate(45deg)}
+.bottom details p{font-size:15px;line-height:1.65;margin:4px 0 14px}
+#close{border-radius:8px;min-height:44px;margin:6px 12px}
+#scroll{overscroll-behavior:contain}
+#scroll img{margin:auto;max-width:1440px}
+#zoom:not([hidden]){animation:panelIn .21s var(--ease)}
+details[open] .extra{animation:panelIn .22s var(--ease)}
+@keyframes panelIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+.stage img{animation:none}
+.steps button[aria-pressed=true]:focus{background:var(--gold);color:var(--bg)}
+.rail .round:disabled{background:var(--deep);color:var(--soft);transform:none}
+.rail button,.tools button,.steps button{min-height:44px}
+#up{bottom:max(18px,env(safe-area-inset-bottom))}
+#up.visible:focus{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+body:not(.pointer) .bottom summary:focus{outline:2px solid var(--pine);outline-offset:3px}
+body:not(.pointer) .release a:focus:after,body:not(.pointer) .latest:focus:after{transform:scaleX(1)}
+body:not(.pointer) .rail .round:focus{box-shadow:var(--ring)}
+@media(hover:hover) and (pointer:fine){
+ .release a:hover:after,.latest:hover:after{transform:scaleX(1)}
+ .brand:hover .mark{transform:skewY(-3deg) translateY(-2px)}
+ #globe:hover .world:before{transform:scaleX(.55)}
+ .actions .secondary:hover .triangle{transform:translateX(2px)}
+ .tools button:hover,.rail button:enabled:hover,#close:hover{background:var(--wash);color:var(--gold);border-color:var(--gold)}
+ .steps button:not([aria-pressed=true]):hover,#choices button:hover{background:var(--wash);color:var(--gold)}
+ .primary:hover{background-color:var(--paper)}
+ .bottom summary:hover{color:var(--bg)}
+}
+body a:active,body button:enabled:active,.actions>a:active,#choices button:active,.rail .round:enabled:active,#up.visible:active,#download:active,#close:active{transform:scale(.97)}
+.release a:active,nav a:active,footer a:active,summary:active{opacity:.74}
+@media(min-width:761px) and (max-width:980px){
+ .actions{gap:8px}.actions>a{padding:10px 9px;margin:0;font-size:14px}
+ .grid{padding:48px 0 60px}.intro p{margin:20px 0 22px}
+}
+@media(max-width:850px){
+ .bottom .wrap{padding-right:0}
+ .row{gap:12px}.row h2{margin-bottom:0}
+ .tools{margin:0;gap:8px}.tools button,.tools button+button{margin:0;white-space:normal;line-height:1.25}
+}
+@media(max-width:760px){
+ nav a[href="#top"]{display:none!important}
+ nav a[href="#sample"],nav a[href="#demo"]{display:inline-flex!important}
+ nav{gap:14px}nav>*+*{margin:0}
+ .wrap{width:90%}.intro{max-width:100%}
+ .intro h1,html:lang(fr) .intro h1,html:lang(zh) .intro h1{font-size:min(11.5vw,68px)}
+ .columns{gap:28px}.columns>div+div{padding-top:26px}
+ .bottom p{margin:14px 0;line-height:1.6}
+ .bottom{padding:40px 0}
+ .row{margin-bottom:18px}
+ .demo figure{position:relative}
+ .rail{margin:0;display:block}.rail .stage{margin:0}
+ .rail .round{position:absolute;bottom:0;z-index:1;border:1px solid var(--line);box-shadow:none}
+ #prev{left:0}#next{right:0}
+ .rail .round:enabled:hover{border-color:var(--gold)}
+ .pager{display:flex;flex-direction:column;align-items:stretch;margin-top:12px;gap:12px}
+ .pager figcaption{padding:0;min-height:4.8em;line-height:1.6}
+ .paging{display:flex;justify-content:center;align-items:center;margin:0;height:44px}
+ .tools button{padding:9px 13px}
+ footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ footer a{white-space:normal}
+ .intro p{margin:18px 0 22px}
+ .start{font-size:14px}
+}
+@media(max-width:560px){
+ .grid{padding:32px 0 45px;gap:38px}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .actions>a{font-size:14px;text-align:center;padding:10px 6px}
+ .actions #appZip .dir{margin-left:6px}
+ .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .tools button{padding:9px 5px}
+ .pager figcaption{font-size:15px;min-height:4.8em}
+ .release{margin:5px 0 1px}
+ .demo{padding:38px 0 40px}
+}
+@media(max-width:440px){nav a[href="#demo"]{display:none!important}}
+@media(max-width:375px){
+ html:lang(fr) .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .actions>a{font-size:13px;padding:8px 4px}
+ nav{gap:8px}.brand{font-size:21px}.brand .mark{margin-right:8px}
+ footer{gap:5px}
+}
+@media(max-width:350px){.actions{display:flex;flex-direction:column;align-items:stretch}.release span{margin:0 6px}.tools button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ body button:active,body a:active,#choices button:active,#up.visible:active,.brand:hover .mark,.actions .secondary:hover .triangle,#globe .world:before{transform:none!important}
+}
+.bottom p.fallback{font-size:15px;line-height:1.55;margin:10px 0;color:#385049}
+.release .dir{margin-left:4px}
+section[tabindex="-1"]:focus{outline:none}
+@media(min-width:761px){.actions>a{margin:0}}
+.bottom .latest{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:561px){.actions{gap:0}.actions>a+a{margin-left:10px}}
+@media(min-width:561px) and (max-width:850px){.tools{gap:0}.tools button+button{margin-left:8px}}
+@media(max-width:760px){nav{gap:0}nav>*+*{margin-left:12px}.pager{gap:0}.paging{margin-top:12px}}
+@media(max-width:350px){.actions{gap:0}.actions>a+a{margin-top:9px}}
+@media(max-height:520px){.grid{padding:24px 0 36px}.intro p{margin:12px 0}.demo{padding-top:22px}.row h2{margin-bottom:0}}
+@media(hover:none){
+ nav>a:not([aria-current]):hover:after{transform:scaleX(0)}
+ .actions a.primary:hover{background:var(--gold)}
+ #globe:not([aria-expanded=true]):hover .world{box-shadow:none}
+ .brand:hover .mark{transform:skewY(-13deg)}
+ .rail .round:enabled:not(:focus):hover{background:var(--deep);color:var(--gold);border-color:var(--line)}
+}
+@media(min-width:761px) and (max-height:520px){
+ :root{--bar:56px}
+ .grid{padding:18px 0 30px}
+ .intro h1,html:lang(fr) .intro h1,html:lang(zh) .intro h1{font-size:clamp(34px,9vh,47px)}
+ .intro p{font-size:16px;line-height:1.42;max-width:45ch;margin:12px 0 15px}
+ .art{max-width:330px;width:100%;margin:auto}
+ .art .paper{padding:5%}
+ .paper h3,html:lang(fr) .paper h3{font-size:19px;margin:6px 0 10px}
+ .stats{margin-top:10px}.stats strong{font-size:17px}
+}
+/* A stationary download target. Never offset its icon. */
+#appZip,#download,#appZip .dir,#download .dir{transform:none!important}
+#appZip,#download{transition:background-color .19s,color .19s,box-shadow .19s,border-color .19s}
+#appZip .dir,#download .dir{stroke-width:2;transition:opacity .16s;opacity:.82}
+#appZip:hover .dir,#appZip:focus .dir,#download:hover .dir,#download:focus .dir{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ #appZip:hover,body:not(.pointer) #appZip:focus{background:#ffda99;box-shadow:0 0 0 3px #f2c98422,0 6px 21px #f2c98416}
+ #download:hover{background:#214b40;box-shadow:0 0 0 3px #165e4c20}
+}
+#appZip:active,#download:active{box-shadow:inset 0 2px 6px #101b1930}
+.art:before,.art:after{display:none}
+.art{min-width:0;max-width:592px;width:100%;margin:12px auto 0}
+.deck{position:relative;display:grid;isolation:isolate;width:84%;margin:0 auto;touch-action:pan-y pinch-zoom}
+.deck .leaf{grid-area:1/1;width:100%;max-width:none;min-width:0;margin:0;padding:6%;animation:none;box-shadow:0 8px 26px #050f0c35;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 62%;transition:transform .43s var(--ease),background-color .3s,box-shadow .24s;overflow:hidden}
+.leaf>*{transition:opacity .21s}
+.leaf[data-place="0"]{z-index:4;cursor:pointer}
+.leaf:not([data-place="0"])>*{opacity:0;pointer-events:none}
+.leaf[data-place="1"]{background:#cbbb99;transform:translate(5%,0) rotate(5deg) scale(.98);z-index:3;cursor:pointer}
+.leaf[data-place="2"]{background:#849c86;transform:translate(-5%,0) rotate(-5deg) scale(.98);z-index:2;cursor:pointer}
+.leaf[data-place="3"]{background:#54776a;transform:translateY(-5%) rotate(1deg) scale(.96);z-index:1;cursor:pointer}
+.leaf img{user-select:none;-webkit-user-drag:none}
+.deck .leaf h3{margin:8px 0 16px}
+.deck .leaf small{font-size:13px;letter-spacing:.015em}
+.deck .leaf>img{width:100%;height:auto}
+.pair,.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair img{height:clamp(150px,16vw,252px);object-fit:cover}
+.pair figcaption{font-size:15px;margin-top:8px;color:var(--pine);line-height:1.35;min-height:0}
+.leaf blockquote{margin:16px 0 0;padding:10px 0 0;border-top:1px solid #79988a;font:italic clamp(16px,1.3vw,20px)/1.4 var(--display);color:var(--pine)}
+html:lang(zh) .leaf blockquote{font:16px/1.6 var(--font)}
+.spread{gap:0}
+.spread section{display:flex;flex-direction:column;padding:0 8% 0 0;min-width:0}
+.spread section+section{padding:0 0 0 8%;border-left:1px solid #bac9bf}
+.spread img{height:clamp(80px,8vw,130px);object-fit:cover}
+.spread strong{font:600 16px/1.32 var(--font);color:var(--pine);margin:12px 0 6px}
+.spread p{font-size:15px;line-height:1.45}
+.spread small{margin-top:auto;padding-top:12px}
+.spread section+section small{text-align:right}
+.chooser{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-top:34px}
+#formats{font-size:13px;line-height:1.5;color:var(--soft);margin-bottom:5px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:460px;gap:4px}
+.tabs button{font-size:14px;min-height:46px;line-height:1.22;color:var(--soft);padding:4px 2px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid transparent}
+.tabs svg{width:17px;height:17px;margin-right:6px;flex-shrink:0}
+.tabs button[aria-pressed=true]{color:var(--gold);background:#f2c9840c;border-color:#f2c98452}
+@media(hover:hover) and (pointer:fine){
+ .tabs button:hover{color:var(--gold);background:#f2c98414}
+ .leaf[data-place="1"]:hover{transform:translate(7%,0) rotate(6deg) scale(.98)}
+ .leaf[data-place="2"]:hover{transform:translate(-7%,0) rotate(-6deg) scale(.98)}
+ .leaf[data-place="3"]:hover{transform:translateY(-6%) rotate(1deg) scale(.96)}
+ .leaf[data-place="0"]:hover{box-shadow:0 12px 31px #030e0b52}
+}
+@media (max-width:1100px){
+ .tabs button{flex-direction:column;font-size:13px;min-height:56px}
+ .tabs svg{margin:0 0 5px}
+ .deck .leaf h3{font-size:21px}
+ .pair figcaption,.spread p,.spread strong{font-size:14px}
+ .deck .stats{margin-top:14px}
+ .deck .stats strong{font-size:19px}
+}
+@media (max-width:760px){
+ .art{max-width:480px}
+ .deck{width:87%}
+ .chooser{margin-top:26px}
+ .pair img{height:clamp(136px,39vw,230px)}
+ .spread img{height:clamp(76px,24vw,128px)}
+}
+@media(max-width:410px){
+ .deck .leaf{padding:5%}
+ .deck .leaf h3,html:lang(fr) .deck .leaf h3{font-size:20px;line-height:1.15;margin:6px 0 12px}
+ .spread p,.pair figcaption,.deck .leaf small{font-size:13px}
+ .tabs{gap:2px}.tabs button{font-size:12px}
+}
+#speed{border-color:#58776b;min-height:44px;font-variant-numeric:tabular-nums;transition:background-color .16s,color .16s}
+#speed:hover,#speed:focus{color:var(--gold);background:var(--wash)}
+.tools #speed{margin-left:10px}
+@media(max-width:850px){.tools{flex-wrap:wrap}}
+@media(max-width:560px){
+ .tools #speed{margin:0;width:100%;padding:0 6px}
+ .tools.playing{grid-template-columns:1fr 72px 1fr}
+ .tools.playing button{min-width:0;font-size:13px;padding:8px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .deck .leaf:hover{transition:none!important}
+ .leaf[data-place="1"]:hover{transform:translate(5%,0) rotate(5deg) scale(.98)}
+ .leaf[data-place="2"]:hover{transform:translate(-5%,0) rotate(-5deg) scale(.98)}
+ .leaf[data-place="3"]:hover{transform:translateY(-5%) rotate(1deg) scale(.96)}
+}
+.deck .leaf[data-place="0"]{transition:box-shadow .24s}
+.deck .leaf[data-place="0"]>*{transition:none}
+.deck .leaf:not([data-place="0"])>*{visibility:hidden}
+.deck .leaf{user-select:none;-webkit-user-select:none}
+.deck .leaf[data-place="0"]:hover{background-color:var(--paper)}
+.deck .leaf[data-place="0"] .stats{color:var(--deep)}
+.tabs button{transition:background-color .16s,color .16s,border-color .16s}
+@media(min-width:761px) and (max-width:980px){
+ .art{max-width:438px}
+ .tabs button{font-size:13px}
+}
+@media(min-width:761px) and (max-height:780px){
+ .grid{padding:42px 0 46px}
+ .art{max-width:502px}
+ .deck .leaf h3{margin:6px 0 12px}
+ .deck .leaf{padding:5%}
+ .pair img{height:180px}
+ .chooser{margin-top:24px}
+}
+@media(max-height:520px) and (min-width:761px){
+ .art{max-width:355px}
+ .deck .leaf h3{font-size:19px}
+ .deck .leaf blockquote{font-size:15px}
+ .pair img{height:130px}
+ .grid{padding:24px 0}
+ .chooser{margin-top:20px}
+}
+@media(max-width:1100px){
+ .deck{width:85%}
+ .leaf[data-place="1"]{transform:translate(3.8%,0) rotate(3deg) scale(.98)}
+ .leaf[data-place="2"]{transform:translate(-3.8%,0) rotate(-3deg) scale(.98)}
+ .leaf[data-place="1"]:hover{transform:translate(4%,0) rotate(3deg) scale(.98)}
+ .leaf[data-place="2"]:hover{transform:translate(-4%,0) rotate(-3deg) scale(.98)}
+}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce){
+ .leaf[data-place="1"]:hover{transform:translate(3.8%,0) rotate(3deg) scale(.98)}
+ .leaf[data-place="2"]:hover{transform:translate(-3.8%,0) rotate(-3deg) scale(.98)}
+}
+
 </style></head>
 <body id="top"><div class="mast"><header class="wrap"><a class="brand" href="#top"><span class="mark"></span>Layvello</a><nav><a href="#top" data-t="home"></a><a href="#demo" data-t="tour"></a><a href="#sample" data-t="sample"></a><div id="languages"><button id="globe" aria-expanded="false" aria-controls="choices"><span class="world"></span></button><div id="choices" hidden><button lang="zh-CN" value="zh">简体中文</button><button lang="en" value="en">English</button><button lang="fr" value="fr">Français</button></div></div></nav></header></div>
-<main><section class="hero"><div class="grid wrap"><div class="intro"><h1><span data-t="a"></span><em data-t="b"></em></h1><p data-t="lead"></p><div class="actions"><a class="primary" id="appZip" href="https://github.com/jcjclu/Layvello/raw/e5ac6bba3fe8f0fd493a9c8468fc6e0425ca1ec4/dist/Layvello-1.0.0-R2.zip"><span data-t="app"></span><svg class="dir d" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="#demo" class="secondary" id="play"><span aria-hidden="true" class="triangle"></span><span data-t="watch"></span></a></div>
-<div class="release"><a href="https://github.com/jcjclu/Layvello/releases/tag/v1.0.0">v1.0.0</a> · ZIP · 1.35 MiB · <a href="https://github.com/jcjclu/Layvello">GitHub ↗</a></div><div class="start" data-t="first"></div></div>
-<div class="art"><article class="paper"><small data-t="fiction"></small><h3 data-t="title"></h3><img src="assets/cover.png" alt=""><div class="stats"><div><span data-t="dist"></span><strong data-t="km"></strong></div><div><span data-t="time"></span><strong data-t="min"></strong></div></div></article></div></div></section>
-<section class="demo wrap" id="demo"><div class="row"><h2 data-t="demo"></h2><div class="tools"><button id="mode"></button><button id="expand" data-t="zoom"></button></div></div><div class="steps" id="steps"></div><figure><div class="rail"><button class="round" id="prev"><svg class="dir l" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><div class="stage"><img id="shot" width="1440" height="844"><video controls playsinline hidden id="film" preload="none" width="1440" height="844"></video></div><button class="round" id="next"><svg class="dir r" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="pager"><figcaption aria-live="polite" id="caption"></figcaption><div class="paging"><span id="count"></span></div></div></figure></section>
-<section class="bottom" id="sample"><div class="wrap columns"><div><h2 data-t="get"></h2><p data-t="restore"></p><a id="download" ><span data-t="file"></span><svg class="dir d" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div><div><h2 data-t="local"></h2><p data-t="privacy"></p><a class="latest" href="https://github.com/jcjclu/Layvello/releases/latest"><span data-t="status"></span> ↗</a></div></div></section></main>
+<main><section class="hero"><div class="grid wrap"><div class="intro"><h1><span data-t="a"></span><em data-t="b"></em></h1><p data-t="lead"></p><div class="actions"><a class="primary" id="appZip" aria-describedby="openGuide" href="https://github.com/jcjclu/Layvello/raw/e5ac6bba3fe8f0fd493a9c8468fc6e0425ca1ec4/dist/Layvello-1.0.0-R2.zip"><span data-t="app"></span><svg class="dir d" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a href="#demo" class="secondary" id="play"><span aria-hidden="true" class="triangle"></span><span data-t="watch"></span></a></div>
+<div class="release"><a href="https://github.com/jcjclu/Layvello/releases/tag/v1.0.0">v1.0.0</a><span>ZIP · 1.35 MiB</span><a href="https://github.com/jcjclu/Layvello">GitHub <svg class="dir x" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="start" data-t="first" id="openGuide"></div></div>
+<div class="art" id="examples" role="group" aria-labelledby="formats">
+ <div class="deck">
+  <article class="paper leaf" data-place="0"><small data-t="fiction"></small><h3 data-t="title"></h3><img src="assets/cover.png" alt=""><div class="stats"><div><span data-t="dist"></span><strong data-t="km"></strong></div><div><span data-t="time"></span><strong data-t="min"></strong></div></div></article>
+  <article class="paper leaf" data-place="1"><small data-t="fiction"></small><h3 data-t="evening"></h3><div class="pair"><figure><img src="assets/bridge.png" alt=""><figcaption data-t="bridge"></figcaption></figure><figure><img src="assets/lanterns.png" alt=""><figcaption data-t="light"></figcaption></figure></div></article>
+  <article class="paper leaf" data-place="2"><small data-t="fiction"></small><h3 data-t="lastLight"></h3><img src="assets/lanterns.png" alt=""><blockquote data-t="quotation"></blockquote></article>
+  <article class="paper leaf" data-place="3"><small data-t="fiction"></small><h3 data-t="crossing"></h3><div class="spread"><section><img src="assets/cover.png" alt=""><strong data-t="water"></strong><p data-t="bank"></p><small>01</small></section><section><img src="assets/bridge.png" alt=""><strong data-t="bridge"></strong><p data-t="turn"></p><small>02</small></section></div></article>
+ </div>
+ <div class="chooser" role="group" aria-labelledby="formats"><span id="formats" data-t="formats"></span><div class="tabs"></div></div>
+</div>
+
+</div></section>
+<section class="demo wrap" id="demo"><div class="row"><h2 data-t="demo"></h2><div class="tools"><button id="mode"></button><select id="speed" hidden><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+<button id="expand" data-t="zoom"></button></div></div><div class="steps" id="steps"></div><figure><div class="rail"><button class="round" id="prev"><svg class="dir l" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><div class="stage"><img id="shot" width="1440" height="844"><video controls playsinline hidden id="film" muted preload="none" width="1440" height="844"></video></div><button class="round" id="next"><svg class="dir r" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="pager"><figcaption aria-live="polite" id="caption"></figcaption><div class="paging"><span id="count"></span></div></div></figure></section>
+<section class="bottom" id="sample"><div class="wrap columns"><div><h2 data-t="get"></h2><p class="builtin" data-t="builtin"></p><p class="fallback" data-t="fallback"></p><details id="extras"><summary data-t="alternate"></summary><div class="extra"><p data-t="restore"></p><a id="download" ><span data-t="file"></span><svg class="dir d" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></details></div><div><h2 data-t="local"></h2><p data-t="privacy"></p><a class="latest" href="https://github.com/jcjclu/Layvello/releases/latest"><span data-t="status"></span><svg class="dir x" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section></main>
 <footer class="wrap"><a id="author" target="_blank" rel="noopener noreferrer"><b data-t="author"></b><svg class="dir x" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span data-t="note"></span><a href="#top" ><span data-t="back"></span><svg class="dir u" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer><button id="up" class="round"><svg class="dir u" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
 <div class="zoom" hidden id="zoom" role="dialog" aria-modal="true"><button id="close" data-t="close"></button><div tabindex="0" id="scroll"><img id="large"></div></div>
 <script>
@@ -115,32 +396,146 @@ zh:{app:'下载 Layvello',first:'解压后，用桌面 Chrome 打开 Layvello-1.
 en:{app:'Download ZIP',first:'Unzip the file and open Layvello-1.0.0.html in Chrome on your computer.',a:'Your story,',b:'well laid out.',lead:'A free editor for WeChat articles. Arrange text and images locally, then preview your work before copying it to WeChat.',watch:'Watch the demo',get:'Try the sample',fiction:'City walks · Fictional sample',title:'A slow walk by the river',dist:'Distance',time:'Walking time',km:'3.2 km',min:'45 min',demo:'From riverside notes to an article',zoom:'Enlarge view',close:'Close ×',restore:'In Layvello, open “Workspace backup & restore”. Choose the downloaded JSON file, select “Restore as a separate copy” and open the restored copy. Explore three illustrations, a two-column layout and a swipe gallery.',file:'Get English sample · JSON',local:'Your drafts stay local',privacy:'No account required. Your browser stores drafts and images. Export a backup before changing devices or clearing browser data. Save and reopen the draft in WeChat, then check it on your phone.',status:'View latest release',note:'Independent of Tencent. The demo shows an earlier build. Some controls may look different.',steps:['Open sample','Draft','Columns','Layout','Gallery','Phone preview','Delivery'],desc:['Open the fictional multimedia sample in a separate workspace.','Check the headline, text and first illustration.','Paste two columns and check the distance and duration in the preview.','Insert the figures alongside the original text.','Pair the bridge and lantern illustrations with their own captions.','Check the narrow layout in the editor. Line breaks can change in WeChat.','Review the delivery checklist, copy the text and handle the images in order.']},
 fr:{app:'Télécharger',first:'Décompressez le ZIP et ouvrez Layvello-1.0.0.html dans Chrome sur votre ordinateur.',a:'Vos articles,',b:'mis en page.',lead:'Un éditeur gratuit pour vos articles WeChat. Disposez textes et images sur votre appareil, puis vérifiez la mise en page avant le transfert vers WeChat.',watch:'Voir la démo',get:'Essayer l’exemple',fiction:'Balades en ville · Récit fictif',title:'Une promenade au bord de l’eau',dist:'Distance',time:'Durée',km:'3,2 km',min:'45 min',demo:'Du carnet de balade à l’article',zoom:'Agrandir',close:'Fermer ×',restore:'Dans Layvello, ouvrez « Sauvegarde de l’espace ». Sélectionnez le fichier JSON téléchargé, puis cliquez sur « Restaurer dans une copie distincte ». Ouvrez la copie pour découvrir trois illustrations, deux colonnes et une galerie à faire défiler.',file:'Exemple en français · JSON',local:'Vos textes restent sur votre appareil',privacy:'Aucun compte requis. Le navigateur conserve vos brouillons et vos images. Exportez une sauvegarde avant de changer d’appareil ou d’effacer les données. Dans WeChat, enregistrez puis rouvrez le brouillon et vérifiez l’aperçu sur votre téléphone.',status:'Voir la dernière version',note:'Produit indépendant de Tencent. La démo présente une version antérieure. Certains détails peuvent varier.',steps:['Exemple','Brouillon','Colonnes','Mise en page','Galerie','Aperçu mobile','Export'],desc:['Ouvrez le récit fictif dans un espace distinct.','Vérifiez le titre, le texte et la première illustration.','Collez deux colonnes et vérifiez la distance et la durée dans l’aperçu.','Insérez les chiffres dans le texte d’origine.','Réunissez le pont et les lumières dans une galerie avec leurs légendes.','Contrôlez le rendu mobile dans l’éditeur. Les retours à la ligne peuvent varier dans WeChat.','Vérifiez les alertes, copiez le texte et transférez les images dans l’ordre.']}
 };
-Object.assign(texts.zh,{home:'首页',tour:'操作演示',sample:'示例下载',author:'Jiaxi Lu 的作品集',back:'回到顶部',prev:'上一步',next:'下一步',language:'切换语言',pause:'暂停',resume:'继续播放',watch:'观看演示',lead:'为微信公众号写作而设计的免费排版工具。在本地编排图文、检查版式，再交付到微信。'});
+Object.assign(texts.zh,{home:'首页',tour:'操作演示',sample:'试用示例',author:'Jiaxi Lu 的作品集',back:'回到顶部',prev:'上一步',next:'下一步',language:'切换语言',pause:'暂停',resume:'继续播放',watch:'观看演示',lead:'为微信公众号写作而设计的免费排版工具。在本地编排图文、检查版式，再交付到微信。'});
 Object.assign(texts.en,{home:'Home',tour:'Product tour',sample:'Sample',author:'Jiaxi Lu’s portfolio',back:'Back to top',prev:'Previous step',next:'Next step',language:'Choose language',pause:'Pause',resume:'Resume',watch:'Watch demo',demo:'A riverside story, step by step'});
 Object.assign(texts.fr,{home:'Accueil',tour:'Démo',sample:'Exemple',author:'Portfolio de Jiaxi Lu',back:'Haut de page',prev:'Étape précédente',next:'Étape suivante',language:'Choisir la langue',pause:'Pause',resume:'Reprendre',demo:'Du carnet de balade à l’article',get:'Essayer l’exemple'});
+Object.assign(texts.zh,{builtin:'打开 Layvello，点击「试用示例」，再选「打开示例工作区」。河岸手记会在新标签页打开，无需另下文件。',alternate:'下载并恢复 JSON 示例',fallback:'如果没有看到入口，打开「帮助与示例」，选择「试用多媒体示例」。'});
+Object.assign(texts.en,{builtin:'Open Layvello and select “Try sample”, then “Open sample workspace”. The riverside story opens in a new tab. No extra download needed.',alternate:'Download and restore the JSON sample',fallback:'If the welcome bar is hidden, choose “Help and sample”, then “Try the multimedia sample”.'});
+Object.assign(texts.fr,{builtin:'Dans Layvello, choisissez « Essayer un exemple », puis « Ouvrir l’espace d’exemple ». Le récit s’ouvre dans un nouvel onglet, sans téléchargement supplémentaire.',alternate:'Télécharger et restaurer l’exemple JSON',fallback:'Si le bandeau est masqué, choisissez « Aide et exemple », puis « Essayer l’exemple multimédia ».'});
 const el=id=>document.getElementById(id),film=el('film'),shot=el('shot'),lang=el('globe'),zoom=el('zoom');
-let current=3,L,T,timer,watchdog,paused=false;
-function stop(){clearInterval(timer);clearTimeout(watchdog);timer=0;el('mode').textContent=T.watch}
-function slides(resume=false){if(film.hidden&&resume!==true)return;film.hidden=true;film.pause();shot.hidden=false;show(resume===true?current:0,false);paused=false;el('mode').textContent={zh:'暂停演示',en:'Pause',fr:'Pause'}[L];timer=setInterval(()=>{if(current===6)stop();else show(current+1,false)},2400)}
+Object.assign(texts.zh,{
+ formats:'切换版式',names:['双列','图集','引文','对页'],evening:'桥影与灯光',bridge:'桥下的余晖',light:'灯亮起来的时候',lastLight:'暮色落在河岸',quotation:'“最值得留住的那一刻，往往发生在我们决定再等一分钟之后。”',crossing:'从渡口到桥边',water:'河面先暗下来',bank:'在渡口停一下，看光落进水里。',turn:'走过桥，再回头看一眼河岸。',nextLayout:'下一种版式',note:'独立开发，与腾讯无关联。演示使用虚构示例，经剪辑并添加指针提示。',steps:['打开示例','原稿','双列设置','排版效果','滑动图集','手机预览','交付'],desc:['在独立工作区打开河岸手记。','找到距离和用时，点击双列右上角的编辑按钮。','选用卡框版式，在左边核对预览后确认。','检查原文中的两项数据，再向下浏览图文。','滑动查看桥影与灯光，再打开手机预览。','在编辑器里模拟窄屏阅读，实际效果以微信为准。','在交付中心展开文章 ZIP 清单，核对文件。']});
+Object.assign(texts.en,{
+ formats:'Choose a layout',names:['Columns','Gallery','Quote','Spread'],evening:'The bridge and the lamps',bridge:'Under the bridge',light:'The first lights',lastLight:'Light on the water',quotation:'“The moment worth keeping often arrives when we decide to wait one more minute.”',crossing:'From landing to bridge',water:'At the landing',bank:'Pause to see the light on the water.',turn:'Cross the bridge and take one last look back.',nextLayout:'Next layout',note:'Independent of Tencent. Edited demo with a fictional article and added pointer cues.',steps:['Open sample','Draft','Columns','Layout','Gallery','Phone preview','Delivery'],desc:['Open the riverside story in a separate workspace.','Find the distance and walking time, then select the pencil to edit the pair.','Choose Framed, check the preview on the left and apply the layout.','Check both figures in the article and scroll down to the illustrations.','Slide from the bridge to the lanterns, then open the phone preview.','Read the simulated phone view. Line breaks can change in WeChat.','Review the contents of the Post ZIP before exporting.']});
+Object.assign(texts.fr,{
+ formats:'Choisir une mise en page',names:['Colonnes','Galerie','Citation','Vis-à-vis'],evening:'Le pont et les lumières',bridge:'Sous le pont',light:'Les premières lumières',lastLight:'Reflets du soir',quotation:'« Le moment que l’on garde arrive souvent quand on décide d’attendre encore une minute. »',crossing:'Du quai au pont',water:'Sur le quai',bank:'Un instant de pause pour observer les reflets.',turn:'Traversez le pont et regardez la rive une dernière fois.',nextLayout:'Mise en page suivante',note:'Produit indépendant de Tencent. Démonstration montée avec un récit fictif et un pointeur ajouté.',steps:['Exemple','Brouillon','Colonnes','Mise en page','Galerie','Aperçu mobile','Export'],desc:['Ouvrez le récit dans un espace distinct.','Repérez la distance et la durée, puis cliquez sur le crayon pour les modifier.','Choisissez le style Encadré, vérifiez l’aperçu à gauche et validez.','Vérifiez les deux chiffres et faites défiler le texte jusqu’aux illustrations.','Faites défiler la galerie, puis ouvrez l’aperçu mobile.','Relisez la simulation mobile. Les retours à la ligne peuvent varier dans WeChat.','Vérifiez le contenu du fichier ZIP avant l’export.']});
+const deck=document.querySelector('.deck'),leaves=[...deck.children],tabs=document.querySelector('.tabs');
+let face=0,gesture=null,noClickUntil=0,turnAnimation;
+const symbols=['M3 5h7v14H3zM14 5h7v14h-7z','M3 4h15v13H3zM3 14l5-5 5 5 2-2 3 3M7 20h14V8','M4 13h6V6H4v7c0 3 1 4 4 5m6-5h6V6h-6v7c0 3 1 4 4 5','M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'];
+symbols.forEach((d,i)=>{
+ const b=document.createElement('button');b.type='button';
+ b.innerHTML='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg><span></span>';
+ b.onclick=()=>turn(i);tabs.append(b);
+});
+function turn(i,animate=true){
+ const before=face;face=(i+4)%4;
+ leaves.forEach((leaf,j)=>{
+  const place=(j-face+4)%4;
+  leaf.dataset.place=place;leaf.setAttribute('aria-hidden',String(!!place));
+  const b=tabs.children[j];b.lastChild.textContent=T.names[j];b.setAttribute('aria-pressed',String(!place));
+ });
+ if(turnAnimation)turnAnimation.cancel();
+ if(animate&&face!==before&&!reduceMotion.matches&&deck.animate){
+  const dir=(face-before+4)%4===3?-1:1;
+  turnAnimation=leaves[face].animate([{transform:'translateX('+dir*5+'%) rotate('+dir*3+'deg) scale(.98)'},{transform:'translateY(-1.3%) rotate(0) scale(1.012)',offset:.62},{transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.74,.21,1)'})
+ }
+}
+tabs.addEventListener('keydown',e=>{
+ const to={ArrowLeft:face-1,ArrowRight:face+1,Home:0,End:3};
+ if(!Object.prototype.hasOwnProperty.call(to,e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();turn(to[e.key]);tabs.children[face].focus({preventScroll:true})
+});
+deck.addEventListener('click',e=>{
+ if(performance.now()<noClickUntil)return;
+ const leaf=e.target.closest('.leaf');if(leaf)turn(leaf===leaves[face]?face+1:leaves.indexOf(leaf))
+});
+deck.addEventListener('pointerdown',e=>{gesture=e.isPrimary&&e.button===0?[e.pointerId,e.clientX,e.clientY]:null});
+deck.addEventListener('pointercancel',()=>gesture=null);
+deck.addEventListener('pointerup',e=>{
+ if(!gesture||gesture[0]!==e.pointerId)return;
+ const dx=e.clientX-gesture[1],dy=e.clientY-gesture[2];gesture=null;
+ if(Math.abs(dx)>38&&Math.abs(dx)>1.4*Math.abs(dy)){turn(face+(dx<0?1:-1));noClickUntil=performance.now()+400}
+});
 
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let slideAnimation;
+function revealShot(direction){
+ if(reduceMotion.matches||!shot.animate||shot.hidden)return;
+ if(slideAnimation)slideAnimation.cancel();
+ slideAnimation=shot.animate([{opacity:.76,transform:'translateX('+direction*10+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:245,easing:'cubic-bezier(.2,.7,.25,1)'});
+}
+reduceMotion.addListener(()=>{if(slideAnimation)slideAnimation.cancel()});
+let current=3,L,T,timer,watchdog,paused=false,session=0,speed=1;
+function stop(){
+ ++session;clearInterval(timer);clearTimeout(watchdog);timer=watchdog=0;paused=false;
+ el('mode').textContent=T.watch;el('speed').hidden=true
+}
+function cycle(){
+ clearInterval(timer);timer=setInterval(()=>{
+ if(current===6)stop();else show(current+1,false)
+ },4000/speed)
+}
+function slides(token){
+ if(token!==session||film.hidden)return;
+ clearTimeout(watchdog);++session;
+ film.hidden=true;film.pause();shot.hidden=false;paused=false;
+ el('mode').textContent=T.pause;el('speed').hidden=false;
+ show(current,false);cycle()
+}
+function tryPlay(){
+ const token=++session;clearTimeout(watchdog);
+ el('mode').textContent=T.pause;el('speed').hidden=false;
+ const before=film.currentTime;
+ watchdog=setTimeout(()=>{if(film.currentTime===before&&!film.ended)slides(token)},8500);
+ try{
+ const start=film.play();if(start)start.catch(e=>{if(e.name!=='AbortError')slides(token)})
+ }catch(_){slides(token)}
+}
+function play(){
+ stop();film.hidden=false;shot.hidden=true;
+ if(film.error)film.load();
+ film.currentTime=0;film.playbackRate=speed;show(0,false);tryPlay()
+}
+film.onplaying=()=>{if(!film.hidden){clearTimeout(watchdog);el('mode').textContent=T.pause}};
+film.onplay=()=>{if(!film.hidden){film.playbackRate=speed;el('mode').textContent=T.pause}};
+film.onpause=()=>{if(!film.hidden&&film.paused){clearTimeout(watchdog);el('mode').textContent=film.ended?T.watch:T.resume}};
+film.onended=()=>{if(!film.hidden)el('mode').textContent=T.watch};
+film.onerror=()=>{if(film.error&&!film.hidden)slides(session)};
+film.ontimeupdate=()=>{
+ if(film.hidden||!Number.isFinite(film.duration)||film.duration<=0)return;
+ const i=Math.min(6,Math.floor(film.currentTime*7/film.duration));if(i!==current)show(i,false)
+};
+el('speed').onchange=e=>{speed=Number(e.target.value);film.playbackRate=speed;if(timer)cycle()};
+film.onratechange=()=>{
+ if(film.hidden)return;
+ speed=film.playbackRate;const list=el('speed');
+ if(!Array.from(list.options).some(o=>+o.value===speed))list.add(new Option(speed+'×',String(speed)));
+ list.value=String(speed)
+};
+el('mode').onclick=()=>{
+ if(timer){clearInterval(timer);timer=0;paused=true;el('mode').textContent=T.resume}
+ else if(paused){paused=false;cycle();el('mode').textContent=T.pause}
+ else if(film.hidden||film.ended)play();
+ else if(film.paused)tryPlay();else film.pause()
+};
+el('play').onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)play()};
+
+/* chapters */
 function show(i,still=true){
- current=i;if(still){paused=false;stop();film.pause();film.hidden=true;shot.hidden=false}
+ if(i<0||i>6)return;const direction=Math.sign(i-current);current=i;if(still){paused=false;stop();film.pause();film.hidden=true;shot.hidden=false}
+ shot.onload=still&&direction?()=>revealShot(direction):null;
  shot.src=assets[L].images[i];shot.alt=T.desc[i];el('caption').textContent=T.steps[i]+' · '+T.desc[i];el('prev').disabled=i===0;el('next').disabled=i===6;el('count').textContent=(i+1)+' / 7';
  [...el('steps').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))
 }
 function localize(l){
  if(T)stop();film.hidden=true;L=l;T=texts[l];lang.setAttribute('aria-label',T.language);el('up').setAttribute('aria-label',T.back);['prev','next'].forEach(k=>el(k).setAttribute('aria-label',T[k]));el('author').href='https://jcjclu.github.io/career-portfolio-2027/'+({zh:'zh/',fr:'fr/',en:''})[l];[...el('choices').children].forEach(b=>b.setAttribute('aria-pressed',String(b.value===l)));document.documentElement.lang=l==='zh'?'zh-CN':l;document.title='Layvello · '+{zh:'微信公众号排版工具',en:'Editor for WeChat articles',fr:'Éditeur d’articles WeChat'}[l];document.querySelector('meta[name=description]').content=T.lead;
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=T[n.dataset.t]);
+ turn(face,false);el('speed').setAttribute('aria-label',{en:'Playback speed',zh:'播放速度',fr:'Vitesse de lecture'}[l]);
+ const guide=el('openGuide'),file='Layvello-1.0.0.html',parts=T.first.split(file),fileName=document.createElement('b');
+ fileName.textContent=file;guide.textContent=parts[0];guide.append(fileName,parts[1]);
  el('mode').textContent=T.watch;zoom.setAttribute('aria-label',T.zoom);
- film.setAttribute('aria-label',T.watch);film.pause();film.src=assets[l].video;film.poster=assets[l].images[0];
+ film.setAttribute('aria-label',T.watch);film.pause();film.src=film.canPlayType('video/mp4; codecs="avc1.640028"')||!film.canPlayType('video/webm; codecs="vp8"')?assets[l].video:assets[l].video.replace('.mp4','.webm');film.defaultPlaybackRate=speed;film.poster=assets[l].images[0];
  el('steps').textContent='';T.steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>show(i);el('steps').append(b)});
  el('download').href=assets[l].file;el('download').download='Layvello-River-'+l+'.json';show(current)
 }
-function play(){paused=false;stop();film.hidden=false;shot.hidden=true;film.currentTime=0;show(0,false);watchdog=setTimeout(()=>{if(!film.currentTime)slides()},2300);film.play().catch(slides)}
-film.ontimeupdate=()=>{if(!film.hidden&&film.duration>0){const idx=Math.min(6,Math.floor(film.currentTime/film.duration*7));if(idx!==current)show(idx,false)}};film.onplay=()=>{el('mode').textContent=T.pause};film.onpause=()=>{if(!film.hidden)el('mode').textContent=film.ended?T.watch:T.resume};film.onended=()=>el('mode').textContent=T.watch;
-el('mode').onclick=()=>{if(timer){stop();paused=true;el('mode').textContent=T.resume}else if(paused)slides(true);else if(!film.hidden&&!film.ended){if(film.paused)film.play().catch(slides);else film.pause()}else play()};el('play').onclick=play;el('prev').onclick=()=>show(current-1);el('next').onclick=()=>show(current+1);film.ontimeupdate=()=>{if(!film.hidden){const i=Math.min(6,Math.floor(film.currentTime/2.4));if(i!==current)show(i,false)}};
-film.onerror=slides;
-el('expand').onclick=()=>{stop();film.pause();el('large').src=shot.src;el('large').alt=shot.alt;zoom.hidden=false;syncNav();document.body.style.overflow='hidden';el('close').focus();const d=el('scroll');d.scrollLeft=(d.scrollWidth-d.clientWidth)/2};
+
+function pageStep(btn,delta){
+ const keyboard=document.activeElement===btn&&!document.body.classList.contains('pointer');
+ show(current+delta);
+ if(keyboard&&btn.disabled)el(delta>0?'prev':'next').focus({preventScroll:true})
+}
+el('prev').onclick=()=>pageStep(el('prev'),-1);el('next').onclick=()=>pageStep(el('next'),1);
+el('expand').onclick=()=>{if(timer)el('mode').click();film.pause();el('large').src=shot.src;el('large').alt=shot.alt;zoom.hidden=false;syncNav();document.body.style.overflow='hidden';el('close').focus();const d=el('scroll');d.scrollLeft=(d.scrollWidth-d.clientWidth)/2};
 el('close').onclick=()=>{zoom.hidden=true;document.body.style.overflow='';el('expand').focus();syncNav()};
 document.onkeydown=e=>{if(zoom.hidden)return;if(e.key==='Escape')el('close').click();if(e.key==='Tab'){e.preventDefault();(document.activeElement===el('close')?el('scroll'):el('close')).focus()}};
 const choices=el('choices'),links=[...document.querySelectorAll('nav>a')],up=el('up'),footer=document.querySelector('footer');
@@ -152,7 +547,10 @@ lang.onclick=()=>menu(choices.hidden,true);
 choices.onclick=e=>{const l=e.target.value;if(!texts[l])return;
  const section=[el('sample'),el('demo')].find(n=>n.getBoundingClientRect().top<=100);
  const before=section&&section.getBoundingClientRect().top;localize(l);menu(false,true);
- if(section)window.scrollBy(0,section.getBoundingClientRect().top-before);
+ if(section){const html=document.documentElement;html.style.scrollBehavior='auto';window.scrollBy(0,section.getBoundingClientRect().top-before);html.style.scrollBehavior=''}
+ if(!reduceMotion.matches&&document.body.animate){
+   const area=section||document.querySelector('.intro');area.animate([{opacity:.72},{opacity:1}],{duration:200})
+ }
  try{localStorage.setItem('layvello.site.language',l)}catch(e){}syncNav()};
 document.addEventListener('click',e=>{if(!el('languages').contains(e.target))menu(false)});
 document.addEventListener('focusin',e=>{if(!el('languages').contains(e.target))menu(false)});
@@ -161,14 +559,15 @@ document.addEventListener('keydown',e=>{if(choices.hidden)return;
  const btns=[...choices.children],i=btns.indexOf(document.activeElement);
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();btns[(i+(e.key==='ArrowDown'?1:2))%3].focus()}});
 function syncNav(){
+ document.querySelector('.mast').classList.toggle('lift',scrollY>4);
  const near=footer.getBoundingClientRect().top<=innerHeight+66;
- const rect=up.getBoundingClientRect();const over=[el('download'),document.querySelector('.latest'),el('next'),el('film'),el('count'),el('caption')].some(n=>{const r=n.getBoundingClientRect();return r.right>rect.left-6&&r.top<rect.bottom+8&&r.bottom>rect.top-12});up.classList.toggle('visible',!over&&choices.hidden&&scrollY>Math.min(innerHeight*.48,350)&&!near&&zoom.hidden);
+ const rect=up.getBoundingClientRect();const over=[...document.querySelectorAll('.columns h2,.columns p,.steps,.row'),el('extras'),el('appZip'),el('expand'),el('mode'),el('speed'),tabs,el('download'),document.querySelector('.latest'),el('next'),el('film'),el('count'),el('caption')].some(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.left<rect.right+5&&r.right>rect.left-6&&r.top<rect.bottom+8&&r.bottom>rect.top-12});up.classList.toggle('visible',!over&&choices.hidden&&scrollY>Math.min(innerHeight*.48,350)&&!near&&zoom.hidden);
  const selected=near||el('sample').getBoundingClientRect().top<=100?2:el('demo').getBoundingClientRect().top<=100?1:0;
  links.forEach((a,i)=>{if(selected===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 function goTop(e){e.preventDefault();menu(false);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.brand').focus({preventScroll:true});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
 document.querySelectorAll('a[href="#top"]').forEach(a=>a.onclick=goTop);up.onclick=goTop;
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||!zoom.hidden||!choices.hidden||!e.target.closest('.rail,.steps'))return;
+ if(e.altKey||e.ctrlKey||e.metaKey||!zoom.hidden||!choices.hidden||!(e.target instanceof Element)||e.target===film||!e.target.closest('.rail,.steps'))return;
  const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  if(!delta)return;
  e.preventDefault();const step=current+delta;if(step<0||step>6)return;
@@ -176,8 +575,20 @@ document.addEventListener('keydown',e=>{
  if(tabs)el('steps').children[step].focus({preventScroll:true});
  else if(e.target.disabled)el(step===0?'next':'prev').focus({preventScroll:true});
 });
-window.addEventListener('scroll',syncNav,{passive:true});window.addEventListener('resize',syncNav)
+let pendingNav=false;
+function scheduleNav(){if(!pendingNav){pendingNav=true;requestAnimationFrame(()=>{pendingNav=false;syncNav()})}}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',scheduleNav);el('extras').addEventListener('toggle',scheduleNav)
+for(const id of ['sample','demo']){
+ const area=el(id);area.tabIndex=-1;
+ for(const link of document.querySelectorAll('a[href="#'+id+'"]')){
+  link.addEventListener('click',e=>{
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+   area.focus({preventScroll:true});
+  })
+ }
+}
 document.addEventListener('pointerdown',()=>document.body.classList.add('pointer'),true);
 document.addEventListener('keydown',()=>document.body.classList.remove('pointer'),true);
+new MutationObserver(()=>document.querySelector('.tools').classList.toggle('playing',!el('speed').hidden)).observe(el('speed'),{attributes:true,attributeFilter:['hidden']});
 let start=(navigator.languages||[navigator.language]).map(v=>v.slice(0,2).toLowerCase()).find(v=>['zh','fr','en'].includes(v))||'en';try{start=localStorage.getItem('layvello.site.language')||start}catch(e){}localize(['zh','fr','en'].includes(start)?start:'en');syncNav();
 </script></body></html>
